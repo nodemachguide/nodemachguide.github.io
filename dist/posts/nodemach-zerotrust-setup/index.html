@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>NodeMach 零信任怎么设置？从选模式到登录住宅 VPS | NodeMach 指南</title><meta name="description" content="在家直连时，NodeMach 零信任白名单里填家中宽带的公网 IP。经常换网也可以考虑端口转发。对照 SSH 命令和远程桌面示例，看清两种模式下电脑各该连哪个地址和端口。"><link rel="canonical" href="https://nodemachguide.github.io/posts/nodemach-zerotrust-setup/"><link rel="sitemap" href="/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"NodeMach 零信任怎么设置？从选模式到登录住宅 VPS","description":"在家直连时，NodeMach 零信任白名单里填家中宽带的公网 IP。经常换网也可以考虑端口转发。对照 SSH 命令和远程桌面示例，看清两种模式下电脑各该连哪个地址和端口。","datePublished":"2026-12-13T00:00:00.000Z","dateModified":"2026-12-13T00:00:00.000Z","author":{"@type":"Organization","name":"NodeMach 指南","url":"https://nodemachguide.github.io"},"publisher":{"@type":"Organization","name":"NodeMach 指南","url":"https://nodemachguide.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://nodemachguide.github.io/posts/nodemach-zerotrust-setup/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nodemachguide.github.io/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://nodemachguide.github.io/categories/tutorials/"},{"@type":"ListItem","position":3,"name":"NodeMach 零信任怎么设置？从选模式到登录住宅 VPS","item":"https://nodemachguide.github.io/posts/nodemach-zerotrust-setup/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"为什么端口转发选项是灰色的？","acceptedAnswer":{"@type":"Answer","text":"转发功能受节点支持情况和可用容量影响。先确认选中的是自己的住宅云服务器，住宅代理不适用这套设置。确实选对了机器仍无法使用时，可先通过白名单登录，再向客服确认节点情况。"}},{"@type":"Question","name":"之前设了转发，怎么又变成白名单了？","acceptedAnswer":{"@type":"Answer","text":"出现异常或流量超额时，系统可能把防护模式切回白名单。此时先按当前模式放行自己的公网出口，改用服务器 IP 和实际服务端口登录，再核对流量使用情况或联系官方支持。"}},{"@type":"Question","name":"CN2 GIA 也需要先加白名单吗？","acceptedAnswer":{"@type":"Answer","text":"NodeMach 的 CN2 GIA 云服务器默认可用公网地址直连，白名单是可选项。如果你已经启用白名单，仍需核对实际连接来源。"}},{"@type":"Question","name":"忘记 Linux 登录密码怎么办？","acceptedAnswer":{"@type":"Answer","text":"如果你没改过密码，可以先查这台服务器安装完成后的邮件。若找不到当前密码，在会员中心进入对应服务器的面板，在「选项」里重置服务器密码。"}}]}</script><link rel="stylesheet" href="/_astro/BaseLayout.BdtFMVeZ.css"></head><body class="flex min-h-screen flex-col"><header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: var(--bg-header); border-color: var(--border-color);"><div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6"><a href="/" class="flex min-w-0 items-center gap-2.5 no-underline" style="color: var(--text-main);"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white" style="background-color: var(--accent);">NM</span><span class="flex min-w-0 flex-col leading-tight"><span class="whitespace-nowrap text-sm font-bold tracking-tight sm:text-base">NodeMach 指南</span><span class="hidden text-[11px] sm:block" style="color: var(--text-soft);">CN2 GIA 与美国家宽选型参考</span></span></a><nav class="hidden items-center gap-5 text-sm font-medium lg:flex" aria-label="主导航"><a href="/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-main);">首页</a><a href="/plans/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">套餐汇总</a><a href="/categories/nodemach-reviews/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">NodeMach 评测</a><a href="/categories/cn2-gia/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">CN2 GIA 线路</a><a href="/categories/residential-ip/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">美国家宽与 AI</a><a href="/categories/tutorials/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">使用教程</a><a href="/about/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">关于</a></nav><div class="flex shrink-0 items-center gap-2"><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-flex items-center whitespace-nowrap px-2.5 py-1.5 text-xs no-underline sm:px-3.5"><span class="sm:hidden">直达官网</span><span class="hidden sm:inline">前往 NodeMach 官网 →</span></a><button id="mobile-menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-menu-panel" class="nm-btn-secondary inline-flex items-center justify-center px-2.5 py-1.5 text-xs lg:hidden">菜单</button></div></div><div id="mobile-menu-panel" class="hidden border-t px-4 py-3 lg:hidden" style="background-color: var(--bg-surface); border-color: var(--border-color);"><nav class="flex flex-col gap-1 text-sm font-medium" aria-label="移动端导航"><a href="/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-main);">首页</a><a href="/plans/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">套餐汇总</a><a href="/categories/nodemach-reviews/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">NodeMach 评测</a><a href="/categories/cn2-gia/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">CN2 GIA 线路</a><a href="/categories/residential-ip/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">美国家宽与 AI 场景</a><a href="/categories/tutorials/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">使用教程</a><a href="/about/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">关于与测试说明</a><a href="/disclosure/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">联盟披露声明</a><div class="mt-2 border-t pt-2.5" style="border-color: var(--border-color);"><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-flex w-full items-center justify-center px-4 py-2 text-xs no-underline">
+              前往 NodeMach 官网选购 →
+            </a></div></nav></div></header><main class="flex-1"><div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-11"><nav aria-label="面包屑导航" class="flex flex-wrap items-center gap-1.5 text-xs" style="color: var(--text-soft);"><a href="/" class="no-underline hover:underline" style="color: var(--text-soft);">首页</a><span>/</span><a href="/categories/tutorials/" class="no-underline hover:underline" style="color: var(--text-soft);">使用教程</a><span>/</span><span class="truncate max-w-[26ch] sm:max-w-none" style="color: var(--text-main);">NodeMach 零信任怎么设置？从选模式到登录住宅 VPS</span></nav><header class="mt-4 border-b pb-6" style="border-color: var(--border-color);"><div class="flex flex-wrap items-center gap-2 text-xs"><a href="/categories/tutorials/" class="nm-badge-accent rounded-full px-2.5 py-0.5 font-semibold no-underline">使用教程</a><span style="color: var(--text-soft);">发布：2026-12-12</span></div><h1 class="mt-3 max-w-4xl text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-[2.2rem] lg:leading-[1.25]" style="color: var(--text-main);">NodeMach 零信任怎么设置？从选模式到登录住宅 VPS</h1></header><!-- 移动端折叠目录（仅在 < lg 显示，避免挤占首屏） --><details class="nm-card mt-6 p-4 lg:hidden"><summary class="cursor-pointer text-sm font-bold" style="color: var(--text-main);">文章目录（共 8 节）</summary><nav aria-label="文章目录（移动端）" class="mt-3 border-t pt-3" style="border-color: var(--border-color);"><ul class="m-0 list-none space-y-2 p-0 text-sm"><li class><a href="#nodemach-零信任选白名单还是端口转发" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">NodeMach 零信任选白名单还是端口转发？</a></li><li class><a href="#零信任面板怎么填" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">零信任面板怎么填？</a></li><li class="pl-4"><a href="#白名单里加哪个-ip" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">白名单里加哪个 IP？</a></li><li class="pl-4"><a href="#端口转发要填哪个端口" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">端口转发要填哪个端口？</a></li><li class><a href="#用电脑登录住宅-vps" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">用电脑登录住宅 VPS</a></li><li class="pl-4"><a href="#用-ssh-登录-linux" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">用 SSH 登录 Linux</a></li><li class="pl-4"><a href="#用远程桌面登录-windows" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">用远程桌面登录 Windows</a></li><li class><a href="#连不上时怎么查" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">连不上时怎么查？</a></li></ul></nav></details><div class="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_230px] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_250px] xl:gap-12"><!-- 左侧正文主体 --><article class="min-w-0"><div class="nm-prose"><p>收到开通邮件后，你可能已经把住宅 VPS 的 IP 填进了 SSH 客户端，等了半天却连输入密码的提示都没看到。住宅云服务器默认启用了 NodeMach 零信任，第一次登录前，先看看面板允许你从哪里连进来。</p>
+<h2 id="nodemach-零信任选白名单还是端口转发">NodeMach 零信任选白名单还是端口转发？</h2>
+<p>进入会员中心，打开「已购产品」，找到你要登录的那台住宅云服务器。手里有多台机器时，可以用开通邮件里的 IP 核对。确认系统已经装好、机器正在运行，再点「零信任」，找到「安全防护模式」。</p>
+<p>平时在家直连，宽带的公网 IP 很少变，我建议选 <strong>IP 白名单</strong>。只放行家里宽带的公网 IP，这样即使别人知道你的住宅 VPS 地址，从其他公网 IP 发起的连接也会受到限制。</p>
+<p>如果你经常出差，今天用酒店网络，明天用手机热点，公网出口一变就得改白名单。遇到这种情况，可以看看面板是否支持 <strong>端口转发</strong>。改用分配的中转地址连接，就省去了每次换网都要更新名单的麻烦。</p>
+<p>选好模式后，注意区分这两处填写的内容。</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>在面板里填什么</th>
+<th>在电脑上连哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP 白名单</td>
+<td>发起连接的公网出口 IP</td>
+<td>住宅 VPS 的 IP 和服务端口</td>
+</tr>
+<tr>
+<td>端口转发</td>
+<td>VPS 上的服务端口</td>
+<td>面板分配的中转域名和端口</td>
+</tr>
+</tbody>
+</table>
+<p>根据 <a href="https://www.nodemach.com/docs/33">NodeMach 零信任说明</a>，这两种模式只能选一种，<strong>切换后另一套规则会失效</strong>。换成转发后，原先的白名单就不再限制访问来源了。只是偶尔换网的话，直接更新白名单就好。</p>
+<p>切换前，先确认你还能登录会员中心，并记下原先的设置。万一新地址连不上，你可以回到「零信任」切回原来的模式，核对规则并保存。</p>
+<h2 id="零信任面板怎么填">零信任面板怎么填？</h2>
+<p>按你选的模式完成其中一项即可。</p>
+<h3 id="白名单里加哪个-ip">白名单里加哪个 IP？</h3>
+<p>假设你在家里用笔记本登录，路由器给电脑分了一个 <code>192.168.1.20</code>，家里宽带对外的公网 IP 是 <code>203.0.113.8</code>，住宅 VPS 的 IP 是 <code>192.0.2.10</code>。这三个示例地址里，要加进白名单的是 <strong><code>203.0.113.8</code></strong>。</p>
+<p>浏览器和登录客户端都从家里直连时，在「IP 白名单」里点右上角的「快速添加」，核对当前公网 IP 后保存，等约 1 分钟让规则同步。接下来登录时，电脑上仍然填住宅 VPS 的地址 <code>192.0.2.10</code>。</p>
+<p>如果只有浏览器用了代理，面板看到的可能是代理的出口，SSH 却仍然从家里发出。此时可以用同一网络下直连的浏览器重新核对。若你通过自己的中转机连接 VPS，就填中转机访问这台 VPS 时使用的公网出口 IP。</p>
+<h3 id="端口转发要填哪个端口">端口转发要填哪个端口？</h3>
+<p>在「端口转发」里填写服务器上实际提供登录服务的端口。Linux 的 SSH 默认用 <code>22</code>，Windows 远程桌面默认用 <code>3389</code>。如果你改过服务端口，就填改后的值。只转发自己需要的那一项。</p>
+<p>保存后等约 5 秒，按 <a href="https://www.nodemach.com/docs/38">NodeMach 端口转发说明</a> 找到 <strong>「连接地址」</strong>。假设这里显示 <code>relay.example.com:42022</code>，电脑就连 <code>relay.example.com</code> 的 <code>42022</code> 端口。</p>
+<p>同一行右侧的「指向」可能写着 <code>192.0.2.10:22</code>。它告诉你这条连接最终会送到哪台机器的哪个端口，填客户端时别把这一栏复制过去。分配的地址也不能代替身份验证，记得给服务器账号设置独立的强密码，避免和其他账号共用。</p>
+<h2 id="用电脑登录住宅-vps">用电脑登录住宅 VPS</h2>
+<p>看一下开通邮件，按 <strong>VPS 上安装的系统</strong> 选下面的登录方式。即使你手里用的是 Windows 电脑，只要服务器装的是 Linux，就看 SSH 这一节。以下 IP、域名和分配端口都是示例，操作时请换成自己的。</p>
+<h3 id="用-ssh-登录-linux">用 SSH 登录 Linux</h3>
+<p>在电脑上打开终端或 PowerShell。NodeMach 的 Linux 默认用户名是 <code>root</code>，如果邮件给了其他用户名，把命令中 <code>@</code> 前面的部分换掉。用白名单直连、SSH 端口为 <code>22</code> 时，输入下面这条命令。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">ssh</span><span style="color:#79B8FF"> -p</span><span style="color:#79B8FF"> 22</span><span style="color:#9ECBFF"> root@192.0.2.10</span></span></code></pre>
+<p>选了端口转发，就改用下面这条命令。把「连接地址」拆成两部分，冒号后的端口写在 <code>-p</code> 后面，域名写在 <code>@</code> 后面。这里用分配的 <code>42022</code>，服务器上运行 SSH 的端口仍然是 <code>22</code>。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">ssh</span><span style="color:#79B8FF"> -p</span><span style="color:#79B8FF"> 42022</span><span style="color:#9ECBFF"> root@relay.example.com</span></span></code></pre>
+<p>第一次连接可能会看到主机密钥指纹。先通过独立可信的渠道核对，例如从你能安全访问的服务器控制台查看对应类型的主机密钥指纹。核对一致再输入 <code>yes</code>。如果无法核实，或原来连过的主机突然提示指纹变化，先停下来向官方支持确认。</p>
+<p>提示输入密码时，用邮件里这台服务器的登录密码。终端通常连星号都不显示，输完按回车即可。看到远程命令提示符后，输入 <code>whoami</code>，返回你刚才登录的用户名，就可以开始使用这台服务器了。</p>
+<h3 id="用远程桌面登录-windows">用远程桌面登录 Windows</h3>
+<p>在本地 Windows 电脑上打开「远程桌面连接」，也可以按 <code>Win + R</code>，输入 <code>mstsc</code> 后回车。用 Mac 时，打开 Windows App，添加一台电脑。</p>
+<p>在「计算机」或「PC 名称」一栏，按你选的模式填一项。下面假设远程桌面服务使用默认的 <code>3389</code> 端口。</p>
+<ul>
+<li><strong>白名单直连</strong>填 <code>192.0.2.10:3389</code>，这里用住宅 VPS 的 IP。</li>
+<li><strong>端口转发</strong>填对应的「连接地址」，例如 <code>relay.example.com:43389</code>。</li>
+</ul>
+<p>发起连接，确认远程主机身份后，输入服务器的用户名和密码。默认用户名是 <code>Administrator</code>，以开通邮件为准。等到远程 Windows 桌面出现，就说明这次登录成功了。</p>
+<h2 id="连不上时怎么查">连不上时怎么查？</h2>
+<p>先看报错出现在输入密码之前还是之后。比如昨晚在家里还能连，今天换成手机热点就一直超时，先回到零信任面板确认当前模式，再对照下面几种情况检查。</p>
+<table>
+<thead>
+<tr>
+<th>你看到的提示</th>
+<th>先查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连接超时（Connection timed out）</td>
+<td>白名单查当前出口，转发查「连接地址」</td>
+</tr>
+<tr>
+<td>连接被拒绝（Connection refused）</td>
+<td>核对客户端端口和服务器上正在监听的端口</td>
+</tr>
+<tr>
+<td>身份验证失败或凭据错误</td>
+<td>核对服务器账号和密码，或 SSH 使用的密钥</td>
+</tr>
+</tbody>
+</table>
+<p>换网后，如果白名单里还是原来的出口 IP，添加新地址并等规则同步，再试一次。已经能连到服务器却提示密码不对时，先确认你用的是这台机器的登录凭据，别把会员中心的账号密码填进去。</p>
+<p>使用端口转发时，还可以看面板里的检测结果。<strong>配置 FAIL</strong> 时联系 NodeMach 客服。如果显示 <strong>配置 OK、TCP FAIL</strong>，再检查 VPS 上的服务有没有启动、是否只监听本机回环地址，以及系统防火墙是否允许所需的连接。</p>
+<p>排查时保留防火墙，只调整需要的服务和来源。换网后确认新地址能登录，再清理不用的白名单记录。向客服说明报错时，保留错误文字即可，别把密码或私钥发出去。</p></div><section class="mt-10 border-t pt-6" style="border-color: var(--border-color);"><h2 id="faq" class="text-xl font-bold" style="color: var(--text-main);">常见疑问（FAQ）</h2><div class="mt-4 space-y-3"><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">为什么端口转发选项是灰色的？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">转发功能受节点支持情况和可用容量影响。先确认选中的是自己的住宅云服务器，住宅代理不适用这套设置。确实选对了机器仍无法使用时，可先通过白名单登录，再向客服确认节点情况。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">之前设了转发，怎么又变成白名单了？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">出现异常或流量超额时，系统可能把防护模式切回白名单。此时先按当前模式放行自己的公网出口，改用服务器 IP 和实际服务端口登录，再核对流量使用情况或联系官方支持。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">CN2 GIA 也需要先加白名单吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">NodeMach 的 CN2 GIA 云服务器默认可用公网地址直连，白名单是可选项。如果你已经启用白名单，仍需核对实际连接来源。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">忘记 Linux 登录密码怎么办？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">如果你没改过密码，可以先查这台服务器安装完成后的邮件。若找不到当前密码，在会员中心进入对应服务器的面板，在「选项」里重置服务器密码。</p></div></div></section><div class="my-6 rounded-xl border px-4 py-3 text-xs leading-relaxed" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-soft);"><strong style="color: var(--text-main);">阅读说明：</strong>本文涉及的商家推荐链接（<code class="nm-mono">/go/*</code>）可能包含联盟推广参数，通过这些链接购买不会增加你的费用，具体以官网实时价格与条款为准。详情见<a href="/disclosure/" class="underline" style="color: var(--accent);">联盟披露与免责声明</a>。</div><!-- 移动端专属文末决策卡与相关推荐（桌面端放在右侧栏） --><div class="mt-10 space-y-6 lg:hidden"><aside class="nm-card nm-card-highlight p-5"><div class="text-xs font-semibold" style="color: var(--accent);">选型参考入口</div><h2 class="mt-1 text-base font-bold" style="color: var(--text-main);">NodeMach 官方套餐入口</h2><p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">官网入口（原 VIRCS），支持支付宝与 USDT</p><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary mt-4 inline-flex w-full items-center justify-center px-4 py-2.5 text-sm no-underline">
+                  前往 NodeMach 官网 →
+                </a></aside><section class="nm-card p-5"><h2 class="text-sm font-bold" style="color: var(--text-main);">同栏目延伸阅读</h2><ul class="mt-3 m-0 list-none space-y-2.5 p-0 text-sm"><li><a href="/posts/nodemach-pricing-and-buy/" class="no-underline hover:underline" style="color: var(--accent);">NodeMach 多少钱？从选套餐到付款的购买教程</a></li></ul></section></div></article><!-- 桌面端右侧粘性侧边栏：轻量无框目录 + 单卡克制 CTA + 相关推荐 --><aside class="hidden lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-6" aria-label="文章导航与选型辅助"><div class="pl-1"><div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-soft);">本文目录</div><nav aria-label="文章目录" class="mt-3 max-h-[42vh] overflow-y-auto pr-1"><ul class="m-0 list-none space-y-1.5 border-l p-0 text-xs" style="border-color: var(--border-color);"><li><a href="#nodemach-零信任选白名单还是端口转发" data-toc-link="nodemach-零信任选白名单还是端口转发" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">NodeMach 零信任选白名单还是端口转发？</a></li><li><a href="#零信任面板怎么填" data-toc-link="零信任面板怎么填" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">零信任面板怎么填？</a></li><li><a href="#白名单里加哪个-ip" data-toc-link="白名单里加哪个-ip" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-5" style="color: var(--text-muted);">白名单里加哪个 IP？</a></li><li><a href="#端口转发要填哪个端口" data-toc-link="端口转发要填哪个端口" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-5" style="color: var(--text-muted);">端口转发要填哪个端口？</a></li><li><a href="#用电脑登录住宅-vps" data-toc-link="用电脑登录住宅-vps" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">用电脑登录住宅 VPS</a></li><li><a href="#用-ssh-登录-linux" data-toc-link="用-ssh-登录-linux" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-5" style="color: var(--text-muted);">用 SSH 登录 Linux</a></li><li><a href="#用远程桌面登录-windows" data-toc-link="用远程桌面登录-windows" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-5" style="color: var(--text-muted);">用远程桌面登录 Windows</a></li><li><a href="#连不上时怎么查" data-toc-link="连不上时怎么查" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">连不上时怎么查？</a></li></ul></nav></div><div class="rounded-xl border p-4" style="background-color: var(--bg-surface); border-color: var(--border-strong);"><div class="text-[11px] font-semibold" style="color: var(--accent);">选型参考入口</div><h2 class="mt-1 text-sm font-bold leading-snug" style="color: var(--text-main);">NodeMach 官方入口</h2><p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">官网入口（原 VIRCS），支持支付宝与 USDT</p><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary mt-3 inline-flex w-full items-center justify-center px-3.5 py-2 text-xs no-underline">
+            前往 NodeMach 官网 →
+          </a><p class="mt-2 mb-0 text-[11px] leading-normal" style="color: var(--text-soft);">提示：具体退款与付款限制请以本文核对条款为准。</p></div><div class="border-t pt-4 pl-1" style="border-color: var(--border-color);"><div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-soft);">相关文章</div><ul class="mt-2.5 m-0 list-none space-y-2 p-0 text-xs leading-relaxed"><li><a href="/posts/nodemach-pricing-and-buy/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">NodeMach 多少钱？从选套餐到付款的购买教程</a></li></ul></div></aside></div></div><script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-toc-link]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      var map = {};
+      links.forEach(function (el) {
+        map[el.getAttribute('data-toc-link')] = el;
+      });
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (l) { l.classList.remove('is-active'); });
+              var target = map[entry.target.id];
+              if (target) target.classList.add('is-active');
+            }
+          });
+        },
+        { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+      );
+      Object.keys(map).forEach(function (id) {
+        var heading = document.getElementById(id);
+        if (heading) observer.observe(heading);
+      });
+    })();
+  </script></main><footer class="mt-16 border-t py-10" style="background-color: var(--bg-surface); border-color: var(--border-color);"><div class="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3 sm:px-6"><div><div class="text-sm font-bold" style="color: var(--text-main);">NodeMach 指南（nodemachguide）</div><p class="mt-2 text-xs leading-relaxed" style="color: var(--text-soft);">专注 NodeMach（原 VIRCS）及互补美国 VPS 商家的垂直选型与配置决策，如实说明不退款条款、支付限制与节点库存现状。</p></div><div><div class="text-sm font-semibold" style="color: var(--text-main);">网站栏目</div><ul class="mt-2 list-none space-y-1.5 p-0 text-xs"><li><a href="/categories/nodemach-reviews/" class="no-underline hover:underline" style="color: var(--text-muted);">NodeMach 评测</a></li><li><a href="/categories/cn2-gia/" class="no-underline hover:underline" style="color: var(--text-muted);">CN2 GIA 线路</a></li><li><a href="/categories/residential-ip/" class="no-underline hover:underline" style="color: var(--text-muted);">美国家宽与 AI 场景</a></li><li><a href="/categories/tutorials/" class="no-underline hover:underline" style="color: var(--text-muted);">使用教程</a></li></ul></div><div><div class="text-sm font-semibold" style="color: var(--text-main);">说明与合规</div><ul class="mt-2 list-none space-y-1.5 p-0 text-xs"><li><a href="/about/" class="no-underline hover:underline" style="color: var(--text-muted);">关于与评测边界</a></li><li><a href="/disclosure/" class="no-underline hover:underline" style="color: var(--text-muted);">联盟推广披露与免责</a></li><li><a href="/privacy/" class="no-underline hover:underline" style="color: var(--text-muted);">隐私政策</a></li></ul></div></div><div class="mx-auto mt-8 max-w-6xl border-t px-4 pt-6 text-xs leading-relaxed sm:px-6" style="border-color: var(--border-color); color: var(--text-soft);">联盟推广说明：本站部分商家入口通过站内统一跳转链接（<code class="nm-mono">/go/*</code>）前往服务商官网并包含联盟归因参数。通过这些链接购买不会增加你的额外费用，具体套餐配置、实时价格与退款政策以官网为准。详情见 <a href="/disclosure/" class="underline" style="color: var(--accent);">联盟披露声明</a>。</div></footer><script>
+      (function () {
+        var btn = document.getElementById('mobile-menu-btn');
+        var panel = document.getElementById('mobile-menu-panel');
+        if (btn && panel) {
+          btn.addEventListener('click', function () {
+            var isOpen = !panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          });
+        }
+      })();
+    </script></body></html>

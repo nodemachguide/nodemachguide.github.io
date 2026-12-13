@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>NodeMach 怎么样？VPS、住宅代理和 Mac mini 怎么选 | NodeMach 指南</title><meta name="description" content="考虑 NodeMach（原 VIRCS）之前，先看机房线路、自动备份和住宅宽带能解决什么，再核对退款、支付和用途限制。按建站、应用使用住宅 IP 或长期开机运行 macOS 任务的需求选择产品。"><link rel="canonical" href="https://nodemachguide.github.io/posts/nodemach-overview/"><link rel="sitemap" href="/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"NodeMach 怎么样？VPS、住宅代理和 Mac mini 怎么选","description":"考虑 NodeMach（原 VIRCS）之前，先看机房线路、自动备份和住宅宽带能解决什么，再核对退款、支付和用途限制。按建站、应用使用住宅 IP 或长期开机运行 macOS 任务的需求选择产品。","datePublished":"2026-12-13T00:00:00.000Z","dateModified":"2026-12-13T00:00:00.000Z","author":{"@type":"Organization","name":"NodeMach 指南","url":"https://nodemachguide.github.io"},"publisher":{"@type":"Organization","name":"NodeMach 指南","url":"https://nodemachguide.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://nodemachguide.github.io/posts/nodemach-overview/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nodemachguide.github.io/"},{"@type":"ListItem","position":2,"name":"NodeMach 评测","item":"https://nodemachguide.github.io/categories/nodemach-reviews/"},{"@type":"ListItem","position":3,"name":"NodeMach 怎么样？VPS、住宅代理和 Mac mini 怎么选","item":"https://nodemachguide.github.io/posts/nodemach-overview/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"已有 VPS，能只让一个应用走住宅代理吗？","acceptedAnswer":{"@type":"Answer","text":"可以，前提是这个应用能单独配置代理，并支持你买的套餐所提供的协议。代理填在应用内，通常只影响该应用的相关连接。机器上的全局代理或隧道可能影响其他程序，具体范围看系统路由和客户端规则。"}},{"@type":"Question","name":"什么时候需要固定住宅 IP？","acceptedAnswer":{"@type":"Answer","text":"如果访问方要求把你的出口 IP 加入允许名单，或工作流程依赖同一个出口地址，固定住宅 IP 能减少因地址轮换导致的失联和重复配置。下单前查清地址可能变更的条件，并留好更新允许名单的方法。"}},{"@type":"Question","name":"需要 Windows 远程桌面，该看什么套餐？","acceptedAnswer":{"@type":"Answer","text":"先看明确支持 Windows 的数据中心 VPS。NodeMach 的 CN2 GIA 系列中，Plus、Pro 和 Max 标明支持 Windows，表中的 Lite 和 Standard 提供 Linux 与自定义 ISO。"}},{"@type":"Question","name":"有自动备份，还要自己留一份吗？","acceptedAnswer":{"@type":"Answer","text":"值得留一份。商家的同机房备份可以帮助恢复误删的文件或更新前的状态。把重要文件和数据库定期备份到另一家服务商或自己的设备上，即使遇到账户无法登录或机房故障，你仍有独立副本可用。"}}]}</script><link rel="stylesheet" href="/_astro/BaseLayout.BdtFMVeZ.css"></head><body class="flex min-h-screen flex-col"><header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: var(--bg-header); border-color: var(--border-color);"><div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6"><a href="/" class="flex min-w-0 items-center gap-2.5 no-underline" style="color: var(--text-main);"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white" style="background-color: var(--accent);">NM</span><span class="flex min-w-0 flex-col leading-tight"><span class="whitespace-nowrap text-sm font-bold tracking-tight sm:text-base">NodeMach 指南</span><span class="hidden text-[11px] sm:block" style="color: var(--text-soft);">CN2 GIA 与美国家宽选型参考</span></span></a><nav class="hidden items-center gap-5 text-sm font-medium lg:flex" aria-label="主导航"><a href="/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-main);">首页</a><a href="/plans/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">套餐汇总</a><a href="/categories/nodemach-reviews/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">NodeMach 评测</a><a href="/categories/cn2-gia/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">CN2 GIA 线路</a><a href="/categories/residential-ip/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">美国家宽与 AI</a><a href="/categories/tutorials/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">使用教程</a><a href="/about/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">关于</a></nav><div class="flex shrink-0 items-center gap-2"><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-flex items-center whitespace-nowrap px-2.5 py-1.5 text-xs no-underline sm:px-3.5"><span class="sm:hidden">直达官网</span><span class="hidden sm:inline">前往 NodeMach 官网 →</span></a><button id="mobile-menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-menu-panel" class="nm-btn-secondary inline-flex items-center justify-center px-2.5 py-1.5 text-xs lg:hidden">菜单</button></div></div><div id="mobile-menu-panel" class="hidden border-t px-4 py-3 lg:hidden" style="background-color: var(--bg-surface); border-color: var(--border-color);"><nav class="flex flex-col gap-1 text-sm font-medium" aria-label="移动端导航"><a href="/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-main);">首页</a><a href="/plans/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">套餐汇总</a><a href="/categories/nodemach-reviews/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">NodeMach 评测</a><a href="/categories/cn2-gia/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">CN2 GIA 线路</a><a href="/categories/residential-ip/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">美国家宽与 AI 场景</a><a href="/categories/tutorials/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">使用教程</a><a href="/about/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">关于与测试说明</a><a href="/disclosure/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">联盟披露声明</a><div class="mt-2 border-t pt-2.5" style="border-color: var(--border-color);"><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-flex w-full items-center justify-center px-4 py-2 text-xs no-underline">
+              前往 NodeMach 官网选购 →
+            </a></div></nav></div></header><main class="flex-1"><div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-11"><nav aria-label="面包屑导航" class="flex flex-wrap items-center gap-1.5 text-xs" style="color: var(--text-soft);"><a href="/" class="no-underline hover:underline" style="color: var(--text-soft);">首页</a><span>/</span><a href="/categories/nodemach-reviews/" class="no-underline hover:underline" style="color: var(--text-soft);">NodeMach 评测</a><span>/</span><span class="truncate max-w-[26ch] sm:max-w-none" style="color: var(--text-main);">NodeMach 怎么样？VPS、住宅代理和 Mac mini 怎么选</span></nav><header class="mt-4 border-b pb-6" style="border-color: var(--border-color);"><div class="flex flex-wrap items-center gap-2 text-xs"><a href="/categories/nodemach-reviews/" class="nm-badge-accent rounded-full px-2.5 py-0.5 font-semibold no-underline">NodeMach 评测</a><span style="color: var(--text-soft);">发布：2026-12-12</span></div><h1 class="mt-3 max-w-4xl text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-[2.2rem] lg:leading-[1.25]" style="color: var(--text-main);">NodeMach 怎么样？VPS、住宅代理和 Mac mini 怎么选</h1></header><!-- 移动端折叠目录（仅在 < lg 显示，避免挤占首屏） --><details class="nm-card mt-6 p-4 lg:hidden"><summary class="cursor-pointer text-sm font-bold" style="color: var(--text-main);">文章目录（共 9 节）</summary><nav aria-label="文章目录（移动端）" class="mt-3 border-t pt-3" style="border-color: var(--border-color);"><ul class="m-0 list-none space-y-2 p-0 text-sm"><li class><a href="#nodemach-是一家什么样的商家" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">NodeMach 是一家什么样的商家？</a></li><li class><a href="#这家的优势在哪里" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">这家的优势在哪里？</a></li><li class><a href="#下单前有哪些限制要接受" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">下单前有哪些限制要接受？</a></li><li class><a href="#我会在什么情况下选这家" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">我会在什么情况下选这家？</a></li><li class><a href="#nodemach-的产品线怎么选" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">NodeMach 的产品线怎么选？</a></li><li class="pl-4"><a href="#建站或部署应用怎么选-vps" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">建站或部署应用怎么选 VPS？</a></li><li class="pl-4"><a href="#住宅代理与专线隧道有什么区别" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">住宅代理与专线隧道有什么区别？</a></li><li class="pl-4"><a href="#哪些工作值得租-mac-mini" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">哪些工作值得租 Mac mini？</a></li><li class><a href="#看完怎么决定" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">看完怎么决定？</a></li></ul></nav></details><div class="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_230px] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_250px] xl:gap-12"><!-- 左侧正文主体 --><article class="min-w-0"><div class="nm-prose"><p>从旧文章里看到 VIRCS，再搜官网时，你遇到的可能是 NodeMach。同一家商家既卖能建站的 VPS，也卖提供住宅 IP 的服务。买之前值得看看它的线路、备份和付款条件，再判断你需要租一台远程主机，还是给现有应用换个网络出口。</p>
+<h2 id="nodemach-是一家什么样的商家">NodeMach 是一家什么样的商家？</h2>
+<p>NodeMach 原名 VIRCS。它在 2026 年 9 月发布了更名公告，旧域名 <code>vircs.com</code> 会跳转到新官网。官网声明只在 <code>nodemach.com</code> 运营。你从旧链接打开时，可以核对跳转后的域名。</p>
+<p>运营主体是在美国注册的 Nodemach Inc.。官网使用条款标明自 2025 年 9 月 1 日生效，并于 2026 年 9 月 27 日更新。需要公司报销的话，可以先确认能否使用商家提供的美国格式 Invoice。</p>
+<p>它的产品大致分成两块。美国加州弗里蒙特的机房 VPS 面向建站和应用托管。住宅宽带业务则有两种买法，你可以只买代理或隧道接入住宅网络，也可以租一台已经接入住宅宽带的 VPS 或 Mac mini。</p>
+<p><img src="/images/nodemach-official-site.png" alt="NodeMach 中文官网首页展示住宅宽带和 CN2 GIA 机房服务"/></p>
+<p>想了解公司资料、产品目录或服务条款，可以到 <a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link">NodeMach 官网</a> 查看「关于我们」「产品服务」和「条款中心」。</p>
+<h2 id="这家的优势在哪里">这家的优势在哪里？</h2>
+<p>想在美国机房托管公开博客，可以先看 NodeMach 公布的线路和测试入口。官网资料显示，电信走 CN2 GIA，联通和移动的线路仍在优化。官网也给了测试 IP 和测速文件，买之前就能用平时管理站点的网络试一试。</p>
+<p>我也看重它的自动备份。CN2 GIA 系列免费保留 14 天的每日恢复点和 4 周的每周恢复点。比如博客更新后打不开，可以发工单申请恢复到更新前最近的可用备份点。这些备份保存在同一机房的其他机器上。</p>
+<p>一篇文章突然带来很多访问，把当月流量用完了，CN2 GIA 系列会降到 5 Mbps，站点仍可保持联机。这样给页面轻、访客少的博客留了一点处理时间。经常提供大文件下载的站点要预留流量，因为多人同时下载会分用降速后的带宽。</p>
+<p>只缺一个出口时，可以单买住宅代理。软件已经在自己电脑或服务器上跑起来时，接入代理可以省下迁移和维护另一台主机的工夫。确实需要远程主机的话，还有接入住宅宽带的 VPS 或 Mac mini 可选。</p>
+<h2 id="下单前有哪些限制要接受">下单前有哪些限制要接受？</h2>
+<p>NodeMach 没有免费试用，官方建议按月起购来测试。买错档位、对测速结果不满意或碰到故障，条款都不支持原路退款。线路无法恢复时，官方可能酌情退回账户余额，这笔余额不能提现。下单前可以先判断一个月的费用是否在你愿意承担的测试预算里。</p>
+<p>英文首页仍有信用卡图标，官方支付说明写明不支持信用卡。文档列出了支付宝、USDT 和账户余额，可以在结账页确认手头的付款方式能不能用。</p>
+<p>付费测试之前，还有四个条件值得核对。</p>
+<ul>
+<li><strong>首单付款。</strong> 支付宝需要中国大陆实名认证，PayPal 需有消费记录。</li>
+<li><strong>线路。</strong> 用团队或主要访客的常用网络，在高峰时段测一遍。</li>
+<li><strong>住宅 VPS 接入。</strong> 默认启用 Zero Trust，按用途核对 IP 白名单或端口转发。</li>
+<li><strong>建站用途。</strong> 住宅 VPS 和住宅代理禁止建站及开放 80 端口。</li>
+</ul>
+<p>打算买住宅 VPS 的话，先到产品页核对档位。这个系列库存紧张。</p>
+<p>必须先试用，或需要商家提供原路退款的人，可以先看支持这些条件的商家。能接受按月付费测试的话，再去 <a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link">NodeMach 官网核对套餐和付款方式</a>，看目标产品能不能按你的用途开通。</p>
+<h2 id="我会在什么情况下选这家">我会在什么情况下选这家？</h2>
+<p>用电信宽带维护站点、又看重每日备份的读者，我建议把 NodeMach 的 CN2 GIA VPS 放进候选。公开的线路资料便于购前验证，更新出了问题可以申请回到可用的备份点。能接受按月测试的成本，付款方式也合适，再比较具体档位。</p>
+<p>明确需要住宅宽带时，我会先核对应用的接入方式和服务条款。现有设备已经能跑应用，可以只为住宅出口付费。需要把程序也搬到远程机器上，才值得承担住宅 VPS 的费用和维护工作。使用白名单时，家里的公网 IP 变动后还要更新允许访问的地址。</p>
+<p>预算只够低额年付，普通国际线路也能满足访问需求时，可以把 <a href="/go/racknerd/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link">RackNerd 的年付 VPS</a> 当作预算参照。</p>
+<p>必须租一台接入美国住宅宽带的 VPS，而 NodeMach 的购买或使用条件不合适，可以查 <a href="/go/aaitr/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link">aaitr 的美国住宅 VPS</a>，到它的产品页单独核对用途、访问方式和库存。</p>
+<h2 id="nodemach-的产品线怎么选">NodeMach 的产品线怎么选？</h2>
+<p>先确定程序要在哪里运行。只缺一个住宅 IP 出口，可以看代理或隧道。需要一台能装软件的远程主机，可以看 VPS。有长期在线的 macOS 工作需要，再考虑 Mac mini。</p>
+<h3 id="建站或部署应用怎么选-vps">建站或部署应用怎么选 VPS？</h3>
+<p>要开一个访客能从公网访问的博客或小站，可以看数据中心 VPS。CN2 GIA 系列默认支持公网直连，你可以自己管理防火墙和站点服务。</p>
+<p>想让程序在美国住宅宽带环境里运行，可以看住宅 VPS。它使用美国当地的住宅宽带，没有机房 VPS 的 CN2 回国线路优化。从国内远程管理之前，先核对实际线路和连接方式。</p>
+<p>机房 VPS 有六个档位，主要差在系统支持、资源和月流量。轻量站点先估一遍应用、数据库和系统更新要占多少磁盘，以及每月大概用多少流量。Lite 有余量时，可以从这一档起步。</p>
+<div class="my-7"><div class="nm-table-wrap"><table class="nm-table text-xs sm:text-[13px]"><thead><tr><th class="px-3 py-2.5">套餐</th><th class="px-3 py-2.5">CPU/内存</th><th class="px-3 py-2.5">存储</th><th class="px-3 py-2.5">流量/带宽</th><th class="px-3 py-2.5">价格</th><th class="px-3 py-2.5">操作</th></tr></thead><tbody><tr><td class="px-3 py-2.5 font-semibold" style="color: var(--text-main);"><a href="/go/nodemach/?item=7" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link no-underline hover:underline" style="color: var(--accent);">CN2 GIA Lite</a></td><td class="nm-mono whitespace-nowrap px-3 py-2.5">1 vCPU / 2 GB</td><td class="px-3 py-2.5">20 GB NVMe RAID-10</td><td class="nm-mono px-3 py-2.5">1 TB/月 / 1 Gbps</td><td class="nm-mono whitespace-nowrap px-3 py-2.5 font-bold" style="color: var(--text-main);">$9.99/月</td><td class="whitespace-nowrap px-3 py-2.5"><a href="/go/nodemach/?item=7" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-block px-2.5 py-1.5 text-xs no-underline">查看详情</a></td></tr><tr><td class="px-3 py-2.5 font-semibold" style="color: var(--text-main);"><a href="/go/nodemach/?item=8" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link no-underline hover:underline" style="color: var(--accent);">CN2 GIA Basic</a></td><td class="nm-mono whitespace-nowrap px-3 py-2.5">2 vCPU / 2 GB</td><td class="px-3 py-2.5">40 GB NVMe RAID-10</td><td class="nm-mono px-3 py-2.5">1.5 TB/月 / 2.5 Gbps</td><td class="nm-mono whitespace-nowrap px-3 py-2.5 font-bold" style="color: var(--text-main);">$15.99/月</td><td class="whitespace-nowrap px-3 py-2.5"><a href="/go/nodemach/?item=8" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-block px-2.5 py-1.5 text-xs no-underline">查看详情</a></td></tr><tr><td class="px-3 py-2.5 font-semibold" style="color: var(--text-main);"><a href="/go/nodemach/?item=9" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link no-underline hover:underline" style="color: var(--accent);">CN2 GIA Standard</a></td><td class="nm-mono whitespace-nowrap px-3 py-2.5">2 vCPU / 3 GB</td><td class="px-3 py-2.5">80 GB NVMe RAID-10</td><td class="nm-mono px-3 py-2.5">3 TB/月 / 2.5 Gbps</td><td class="nm-mono whitespace-nowrap px-3 py-2.5 font-bold" style="color: var(--text-main);">$29.99/月</td><td class="whitespace-nowrap px-3 py-2.5"><a href="/go/nodemach/?item=9" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-block px-2.5 py-1.5 text-xs no-underline">查看详情</a></td></tr><tr><td class="px-3 py-2.5 font-semibold" style="color: var(--text-main);"><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link no-underline hover:underline" style="color: var(--accent);">CN2 GIA Plus</a></td><td class="nm-mono whitespace-nowrap px-3 py-2.5">4 vCPU / 4 GB</td><td class="px-3 py-2.5">80 GB NVMe RAID-10</td><td class="nm-mono px-3 py-2.5">5 TB/月 / 2.5 Gbps</td><td class="nm-mono whitespace-nowrap px-3 py-2.5 font-bold" style="color: var(--text-main);">$59.99/月</td><td class="whitespace-nowrap px-3 py-2.5"><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-block px-2.5 py-1.5 text-xs no-underline">查看官网目录</a></td></tr><tr><td class="px-3 py-2.5 font-semibold" style="color: var(--text-main);"><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link no-underline hover:underline" style="color: var(--accent);">CN2 GIA Pro</a></td><td class="nm-mono whitespace-nowrap px-3 py-2.5">4 vCPU / 4 GB</td><td class="px-3 py-2.5">160 GB NVMe RAID-10</td><td class="nm-mono px-3 py-2.5">7 TB/月 / 2.5 Gbps</td><td class="nm-mono whitespace-nowrap px-3 py-2.5 font-bold" style="color: var(--text-main);">$84.99/月</td><td class="whitespace-nowrap px-3 py-2.5"><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-block px-2.5 py-1.5 text-xs no-underline">查看官网目录</a></td></tr><tr><td class="px-3 py-2.5 font-semibold" style="color: var(--text-main);"><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link no-underline hover:underline" style="color: var(--accent);">CN2 GIA Max</a></td><td class="nm-mono whitespace-nowrap px-3 py-2.5">6 vCPU / 8 GB</td><td class="px-3 py-2.5">160 GB NVMe RAID-10</td><td class="nm-mono px-3 py-2.5">15 TB/月 / 10 Gbps</td><td class="nm-mono whitespace-nowrap px-3 py-2.5 font-bold" style="color: var(--text-main);">$189.99/月</td><td class="whitespace-nowrap px-3 py-2.5"><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-block px-2.5 py-1.5 text-xs no-underline">查看官网目录</a></td></tr></tbody></table></div><p class="mt-2 text-xs" style="color: var(--text-soft);">CN2 GIA 六档参考月付价，实际价格以结账页为准，各档月流量用完后降至 5 Mbps。</p></div>
+<p>Lite 的磁盘或流量稍显不足时，先看 Basic。需要 3 GB 内存，或流量经常超过 Basic 的配额，再看 Standard。需要 Windows 的话，从 Plus 起比较。Pro 的存储比 Plus 大一倍，Max 则适合确认需要更多内存和月流量的任务。</p>
+<p>三个住宅 VPS 档位都从 50 Mbps 独享带宽起，主要按可用的 CPU、内存和磁盘容量来选。先估要常驻的程序会占多少资源，再核对硬件需求和入站限制。下表为官网月付起步参考价，带宽选项和费用以产品页为准。</p>
+<table>
+<thead>
+<tr>
+<th>住宅 VPS 套餐</th>
+<th>CPU/内存</th>
+<th>存储</th>
+<th>流量/带宽</th>
+<th>月付起步价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准版</td>
+<td>4 vCPU / 8 GB</td>
+<td>50 GB NVMe RAID-10</td>
+<td>不限流量 / 50 Mbps 独享起</td>
+<td>$35.99</td>
+</tr>
+<tr>
+<td>旗舰版</td>
+<td>8 vCPU / 16 GB</td>
+<td>100 GB NVMe RAID-10</td>
+<td>不限流量 / 50 Mbps 独享起</td>
+<td>$55.99</td>
+</tr>
+<tr>
+<td>专业版</td>
+<td>12 vCPU / 24 GB</td>
+<td>200 GB NVMe RAID-10</td>
+<td>不限流量 / 50 Mbps 独享起</td>
+<td>$99.99</td>
+</tr>
+</tbody>
+</table>
+<p>如果标准版的计算和存储资源已经够用，可以在同一档先核对可选带宽。只是要给已有应用加一个住宅网络出口，也可以直接看代理。</p>
+<h3 id="住宅代理与专线隧道有什么区别">住宅代理与专线隧道有什么区别？</h3>
+<p>这两种服务都可以给现有设备上的程序提供住宅网络出口。先看客户端能接哪种协议。住宅代理有 SOCKS5、HTTP 等接入选项，如果应用能直接填这些代理设置，且带宽够用，可以先看住宅代理。需要长期使用同一个出口地址，就在下单前核对所选方案是否提供静态 IP。</p>
+<p>选高速代理时重点看带宽。专线隧道各档都是 300 Mbps，再按月流量区分，可通过 NodeMach App 或 VLESS 接入。下表为官网月付参考价，实际以结账页为准。</p>
+<table>
+<thead>
+<tr>
+<th>产品</th>
+<th>独享带宽</th>
+<th>月流量</th>
+<th>参考月付价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>住宅高速代理</td>
+<td>50 Mbps</td>
+<td>不限流量</td>
+<td>$34.98</td>
+</tr>
+<tr>
+<td>住宅高速代理</td>
+<td>100 Mbps</td>
+<td>不限流量</td>
+<td>$65.98</td>
+</tr>
+<tr>
+<td>住宅高速代理</td>
+<td>200 Mbps</td>
+<td>不限流量</td>
+<td>$115.98</td>
+</tr>
+<tr>
+<td>住宅高速代理</td>
+<td>300 Mbps</td>
+<td>不限流量</td>
+<td>$160.98</td>
+</tr>
+<tr>
+<td>专线隧道</td>
+<td>300 Mbps</td>
+<td>100 GB</td>
+<td>$59.98</td>
+</tr>
+<tr>
+<td>专线隧道</td>
+<td>300 Mbps</td>
+<td>300 GB</td>
+<td>$99.98</td>
+</tr>
+<tr>
+<td>专线隧道</td>
+<td>300 Mbps</td>
+<td>500 GB</td>
+<td>$139.98</td>
+</tr>
+<tr>
+<td>专线隧道</td>
+<td>300 Mbps</td>
+<td>1000 GB</td>
+<td>$239.98</td>
+</tr>
+</tbody>
+</table>
+<p>每月都要传不少文件的话，先估算流量能否落在隧道配额里。常规代理的接入和带宽够用时，可以从住宅代理看起。有指定线路或更高带宽需求，再评估隧道档位。</p>
+<h3 id="哪些工作值得租-mac-mini">哪些工作值得租 Mac mini？</h3>
+<p>如果你想给 Claude 等 AI 工具留一套 24 小时开机的 macOS 环境，可以考虑租一台远程 Mac mini。比如晚上把一批待处理的文件放进队列，只要任务支持后台运行，断开远程桌面、关掉手边的电脑后，远程 Mac 也可以继续处理这些文件。</p>
+<p>这个流程要求远程 Mac 保持开机和联网，任务进程也要能在桌面断开后继续工作。可以先用一个小任务验证，断开连接后过一会儿再登录，看看输出有没有更新。需要人工确认的步骤要留人处理。</p>
+<p>平时只偶尔打开 Claude 聊天，或手里的电脑已经能常开，就可以继续用现有设备。能在别的系统上运行的自动化任务，也可以先考虑已有的服务器。需要长期保留一套远程 macOS 环境时，租 Mac 的价值才更明确。</p>
+<p>用 Xcode 编译项目也是一种需要 macOS 的工作。选档前，先估算同时运行的应用会占多少内存，以及工作文件和缓存要留多少磁盘。下表的机型名称和参考月付价整理自 NodeMach 公告，按月方案另有 $30 一次性安装费。</p>
+<table>
+<thead>
+<tr>
+<th>Mac mini 公告机型</th>
+<th>内存</th>
+<th>SSD</th>
+<th>住宅带宽</th>
+<th>参考月付价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple M1</td>
+<td>8 GB</td>
+<td>256 GB</td>
+<td>50 Mbps 独享起</td>
+<td>$119.99</td>
+</tr>
+<tr>
+<td>Apple M6（公告标注）</td>
+<td>16 GB</td>
+<td>256 GB</td>
+<td>50 Mbps 独享起</td>
+<td>$169.99</td>
+</tr>
+<tr>
+<td>Apple M6（公告标注）</td>
+<td>16 GB</td>
+<td>512 GB</td>
+<td>50 Mbps 独享起</td>
+<td>$199.99</td>
+</tr>
+<tr>
+<td>Apple M6（公告标注）</td>
+<td>24 GB</td>
+<td>512 GB</td>
+<td>50 Mbps 独享起</td>
+<td>$259.99</td>
+</tr>
+</tbody>
+</table>
+<p>准备租远程 Mac 的话，到官网产品目录找「美国住宅物理服务器（Mac mini）」，先确认开通或预约安排，再核对实际机型和费用。</p>
+<h2 id="看完怎么决定">看完怎么决定？</h2>
+<p>先按必须满足的条件选产品线。要不要公网入站、程序需要在哪台机器上运行、有没有 macOS 要求，都会直接改变选择。</p>
+<ul>
+<li><strong>要公开建站。</strong> 看机房 CN2 GIA VPS。轻量站先比较 Lite 和 Basic，需要 Windows 从 Plus 看起。</li>
+<li><strong>只缺一个住宅 IP 出口。</strong> 先看住宅高速代理。确有指定线路需求，再按月流量比较专线隧道。</li>
+<li><strong>要在美国住宅网络里跑自己的程序。</strong> 看住宅 VPS，先确认允许的用途和远程接入方式。</li>
+<li><strong>要让 Claude 等工具在 macOS 上长期工作。</strong> 看 Mac mini，先确认任务支持后台运行，再查开通安排。</li>
+</ul>
+<p>选定产品线后，先确认自己能接受按月付费测试的成本。有线路要求就先试测常用网络，选住宅服务则核对访问条件和库存。</p>
+<aside class="nm-cta-banner"><div class="nm-cta-banner-body"><p class="nm-cta-banner-title">选好了产品线？</p><p class="nm-cta-banner-desc">到 NodeMach 官网核对目标档位、实际费用和开通安排。</p></div><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-cta-banner-btn">前往 NodeMach 官网</a></aside></div><section class="mt-10 border-t pt-6" style="border-color: var(--border-color);"><h2 id="faq" class="text-xl font-bold" style="color: var(--text-main);">常见疑问（FAQ）</h2><div class="mt-4 space-y-3"><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">已有 VPS，能只让一个应用走住宅代理吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">可以，前提是这个应用能单独配置代理，并支持你买的套餐所提供的协议。代理填在应用内，通常只影响该应用的相关连接。机器上的全局代理或隧道可能影响其他程序，具体范围看系统路由和客户端规则。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">什么时候需要固定住宅 IP？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">如果访问方要求把你的出口 IP 加入允许名单，或工作流程依赖同一个出口地址，固定住宅 IP 能减少因地址轮换导致的失联和重复配置。下单前查清地址可能变更的条件，并留好更新允许名单的方法。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">需要 Windows 远程桌面，该看什么套餐？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">先看明确支持 Windows 的数据中心 VPS。NodeMach 的 CN2 GIA 系列中，Plus、Pro 和 Max 标明支持 Windows，表中的 Lite 和 Standard 提供 Linux 与自定义 ISO。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">有自动备份，还要自己留一份吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">值得留一份。商家的同机房备份可以帮助恢复误删的文件或更新前的状态。把重要文件和数据库定期备份到另一家服务商或自己的设备上，即使遇到账户无法登录或机房故障，你仍有独立副本可用。</p></div></div></section><div class="my-6 rounded-xl border px-4 py-3 text-xs leading-relaxed" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-soft);"><strong style="color: var(--text-main);">阅读说明：</strong>本文涉及的商家推荐链接（<code class="nm-mono">/go/*</code>）可能包含联盟推广参数，通过这些链接购买不会增加你的费用，具体以官网实时价格与条款为准。详情见<a href="/disclosure/" class="underline" style="color: var(--accent);">联盟披露与免责声明</a>。</div><!-- 移动端专属文末决策卡与相关推荐（桌面端放在右侧栏） --><div class="mt-10 space-y-6 lg:hidden"><section class="nm-card p-5"><h2 class="text-sm font-bold" style="color: var(--text-main);">同栏目延伸阅读</h2><ul class="mt-3 m-0 list-none space-y-2.5 p-0 text-sm"><li><a href="/posts/nodemach-cn2-gia-review/" class="no-underline hover:underline" style="color: var(--accent);">NodeMach CN2 GIA 怎么样？实机跑分、三网回程与 AI 解锁表现</a></li></ul></section></div></article><!-- 桌面端右侧粘性侧边栏：轻量无框目录 + 单卡克制 CTA + 相关推荐 --><aside class="hidden lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-6" aria-label="文章导航与选型辅助"><div class="pl-1"><div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-soft);">本文目录</div><nav aria-label="文章目录" class="mt-3 max-h-[42vh] overflow-y-auto pr-1"><ul class="m-0 list-none space-y-1.5 border-l p-0 text-xs" style="border-color: var(--border-color);"><li><a href="#nodemach-是一家什么样的商家" data-toc-link="nodemach-是一家什么样的商家" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">NodeMach 是一家什么样的商家？</a></li><li><a href="#这家的优势在哪里" data-toc-link="这家的优势在哪里" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">这家的优势在哪里？</a></li><li><a href="#下单前有哪些限制要接受" data-toc-link="下单前有哪些限制要接受" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">下单前有哪些限制要接受？</a></li><li><a href="#我会在什么情况下选这家" data-toc-link="我会在什么情况下选这家" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">我会在什么情况下选这家？</a></li><li><a href="#nodemach-的产品线怎么选" data-toc-link="nodemach-的产品线怎么选" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">NodeMach 的产品线怎么选？</a></li><li><a href="#建站或部署应用怎么选-vps" data-toc-link="建站或部署应用怎么选-vps" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-5" style="color: var(--text-muted);">建站或部署应用怎么选 VPS？</a></li><li><a href="#住宅代理与专线隧道有什么区别" data-toc-link="住宅代理与专线隧道有什么区别" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-5" style="color: var(--text-muted);">住宅代理与专线隧道有什么区别？</a></li><li><a href="#哪些工作值得租-mac-mini" data-toc-link="哪些工作值得租-mac-mini" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-5" style="color: var(--text-muted);">哪些工作值得租 Mac mini？</a></li><li><a href="#看完怎么决定" data-toc-link="看完怎么决定" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">看完怎么决定？</a></li></ul></nav></div><div class="rounded-xl border p-4 hidden xl:block" style="background-color: var(--bg-surface); border-color: var(--border-strong);"><div class="text-[11px] font-semibold" style="color: var(--accent);">选型参考入口</div><h2 class="mt-1 text-sm font-bold leading-snug" style="color: var(--text-main);">NodeMach 官方入口</h2><p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">官网入口（原 VIRCS），支持支付宝与 USDT</p><a href="/go/nodemach/" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary mt-3 inline-flex w-full items-center justify-center px-3.5 py-2 text-xs no-underline">
+            前往 NodeMach 官网 →
+          </a><p class="mt-2 mb-0 text-[11px] leading-normal" style="color: var(--text-soft);">提示：具体退款与付款限制请以本文核对条款为准。</p></div><div class="border-t pt-4 pl-1" style="border-color: var(--border-color);"><div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-soft);">相关文章</div><ul class="mt-2.5 m-0 list-none space-y-2 p-0 text-xs leading-relaxed"><li><a href="/posts/nodemach-cn2-gia-review/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">NodeMach CN2 GIA 怎么样？实机跑分、三网回程与 AI 解锁表现</a></li></ul></div></aside></div></div><script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-toc-link]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      var map = {};
+      links.forEach(function (el) {
+        map[el.getAttribute('data-toc-link')] = el;
+      });
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (l) { l.classList.remove('is-active'); });
+              var target = map[entry.target.id];
+              if (target) target.classList.add('is-active');
+            }
+          });
+        },
+        { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+      );
+      Object.keys(map).forEach(function (id) {
+        var heading = document.getElementById(id);
+        if (heading) observer.observe(heading);
+      });
+    })();
+  </script></main><footer class="mt-16 border-t py-10" style="background-color: var(--bg-surface); border-color: var(--border-color);"><div class="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3 sm:px-6"><div><div class="text-sm font-bold" style="color: var(--text-main);">NodeMach 指南（nodemachguide）</div><p class="mt-2 text-xs leading-relaxed" style="color: var(--text-soft);">专注 NodeMach（原 VIRCS）及互补美国 VPS 商家的垂直选型与配置决策，如实说明不退款条款、支付限制与节点库存现状。</p></div><div><div class="text-sm font-semibold" style="color: var(--text-main);">网站栏目</div><ul class="mt-2 list-none space-y-1.5 p-0 text-xs"><li><a href="/categories/nodemach-reviews/" class="no-underline hover:underline" style="color: var(--text-muted);">NodeMach 评测</a></li><li><a href="/categories/cn2-gia/" class="no-underline hover:underline" style="color: var(--text-muted);">CN2 GIA 线路</a></li><li><a href="/categories/residential-ip/" class="no-underline hover:underline" style="color: var(--text-muted);">美国家宽与 AI 场景</a></li><li><a href="/categories/tutorials/" class="no-underline hover:underline" style="color: var(--text-muted);">使用教程</a></li></ul></div><div><div class="text-sm font-semibold" style="color: var(--text-main);">说明与合规</div><ul class="mt-2 list-none space-y-1.5 p-0 text-xs"><li><a href="/about/" class="no-underline hover:underline" style="color: var(--text-muted);">关于与评测边界</a></li><li><a href="/disclosure/" class="no-underline hover:underline" style="color: var(--text-muted);">联盟推广披露与免责</a></li><li><a href="/privacy/" class="no-underline hover:underline" style="color: var(--text-muted);">隐私政策</a></li></ul></div></div><div class="mx-auto mt-8 max-w-6xl border-t px-4 pt-6 text-xs leading-relaxed sm:px-6" style="border-color: var(--border-color); color: var(--text-soft);">联盟推广说明：本站部分商家入口通过站内统一跳转链接（<code class="nm-mono">/go/*</code>）前往服务商官网并包含联盟归因参数。通过这些链接购买不会增加你的额外费用，具体套餐配置、实时价格与退款政策以官网为准。详情见 <a href="/disclosure/" class="underline" style="color: var(--accent);">联盟披露声明</a>。</div></footer><script>
+      (function () {
+        var btn = document.getElementById('mobile-menu-btn');
+        var panel = document.getElementById('mobile-menu-panel');
+        if (btn && panel) {
+          btn.addEventListener('click', function () {
+            var isOpen = !panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          });
+        }
+      })();
+    </script></body></html>
