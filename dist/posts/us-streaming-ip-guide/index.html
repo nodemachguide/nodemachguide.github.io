@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Netflix 看不了，换美国住宅 IP 有用吗？ | NodeMach 指南</title><meta name="description" content="Netflix 搜不到片、报 E106 或看 4K 总缓冲，先别急着买美国住宅 IP。教你核对当地片库、在电视上复测网速，判断该找平台还是宽带商。附 Disney+ 73 和 Hulu P-EDU101 报错对照。"><link rel="canonical" href="https://nodemachguide.github.io/posts/us-streaming-ip-guide/"><link rel="sitemap" href="/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Netflix 看不了，换美国住宅 IP 有用吗？","description":"Netflix 搜不到片、报 E106 或看 4K 总缓冲，先别急着买美国住宅 IP。教你核对当地片库、在电视上复测网速，判断该找平台还是宽带商。附 Disney+ 73 和 Hulu P-EDU101 报错对照。","datePublished":"2026-12-15T00:00:00.000Z","dateModified":"2026-12-15T00:00:00.000Z","author":{"@type":"Organization","name":"NodeMach 指南","url":"https://nodemachguide.github.io"},"publisher":{"@type":"Organization","name":"NodeMach 指南","url":"https://nodemachguide.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://nodemachguide.github.io/posts/us-streaming-ip-guide/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nodemachguide.github.io/"},{"@type":"ListItem","position":2,"name":"美国家宽与 AI 场景","item":"https://nodemachguide.github.io/categories/residential-ip/"},{"@type":"ListItem","position":3,"name":"Netflix 看不了，换美国住宅 IP 有用吗？","item":"https://nodemachguide.github.io/posts/us-streaming-ip-guide/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Netflix 广告版和直播活动支持 VPN 吗？","acceptedAnswer":{"@type":"Answer","text":"两者都不支持 VPN。如果你在当地有观看权限，请关闭 VPN 后再试。"}},{"@type":"Question","name":"出门旅行后少了几部剧，账号出问题了吗？","acceptedAnswer":{"@type":"Answer","text":"仅凭片单变化还判断不了。各地的上映时间和版权可能不同，可以向 Netflix 确认这几部剧在旅行目的地是否可看。"}},{"@type":"Question","name":"电视测速超过 15 Mbps，就一定能看 4K 吗？","acceptedAnswer":{"@type":"Answer","text":"不能保证。15 Mbps 是 Netflix 对单路 4K 播放的稳定网速建议。一次测速只反映当时的连接情况，也看不出这部片在你的设备上实际播到了什么清晰度。"}},{"@type":"Question","name":"Hulu 官方应用也报 P-EDU101，可能是误报吗？","acceptedAnswer":{"@type":"Answer","text":"有可能。Hulu 提到 IP 地址过去的代理使用记录也可能触发提示。在美国服务范围内使用受支持的设备、确认未开代理后仍报错，可以把报错原文和设备型号交给 Hulu 客服核查。"}}]}</script><link rel="stylesheet" href="/_astro/BaseLayout.DKsSvBdc.css"></head><body class="flex min-h-screen flex-col"><header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: var(--bg-header); border-color: var(--border-color);"><div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6"><a href="/" class="flex min-w-0 items-center gap-2.5 no-underline" style="color: var(--text-main);"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white" style="background-color: var(--accent);">NM</span><span class="flex min-w-0 flex-col leading-tight"><span class="whitespace-nowrap text-sm font-bold tracking-tight sm:text-base">NodeMach 指南</span><span class="hidden text-[11px] sm:block" style="color: var(--text-soft);">CN2 GIA 与美国家宽选型参考</span></span></a><nav class="hidden items-center gap-4 text-sm font-medium xl:flex" aria-label="主导航"><a href="/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-main);">首页</a><a href="/plans/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">套餐汇总</a><a href="/categories/nodemach-reviews/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">NodeMach 评测</a><a href="/categories/cn2-gia/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">CN2 GIA 线路</a><a href="/categories/residential-ip/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">美国家宽与 AI</a><a href="/categories/tutorials/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">使用教程</a><a href="/categories/addons/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">号码与 Mac</a><a href="/about/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">关于</a></nav><div class="flex shrink-0 items-center gap-2"><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-flex items-center whitespace-nowrap px-2.5 py-1.5 text-xs no-underline sm:px-3.5"><span class="sm:hidden">直达官网</span><span class="hidden sm:inline">前往 NodeMach 官网 →</span></a><button id="mobile-menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-menu-panel" class="nm-btn-secondary inline-flex items-center justify-center px-2.5 py-1.5 text-xs xl:hidden">菜单</button></div></div><div id="mobile-menu-panel" class="hidden border-t px-4 py-3 xl:hidden" style="background-color: var(--bg-surface); border-color: var(--border-color);"><nav class="flex flex-col gap-1 text-sm font-medium" aria-label="移动端导航"><a href="/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-main);">首页</a><a href="/plans/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">套餐汇总</a><a href="/categories/nodemach-reviews/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">NodeMach 评测</a><a href="/categories/cn2-gia/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">CN2 GIA 线路</a><a href="/categories/residential-ip/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">美国家宽与 AI 场景</a><a href="/categories/tutorials/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">使用教程</a><a href="/categories/addons/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">美国号码与 Mac mini</a><a href="/about/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">关于与测试说明</a><a href="/disclosure/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">联盟披露声明</a><div class="mt-2 border-t pt-2.5" style="border-color: var(--border-color);"><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-flex w-full items-center justify-center px-4 py-2 text-xs no-underline">
+              前往 NodeMach 官网选购 →
+            </a></div></nav></div></header><main class="flex-1"><div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-11"><nav aria-label="面包屑导航" class="flex flex-wrap items-center gap-1.5 text-xs" style="color: var(--text-soft);"><a href="/" class="no-underline hover:underline" style="color: var(--text-soft);">首页</a><span>/</span><a href="/categories/residential-ip/" class="no-underline hover:underline" style="color: var(--text-soft);">美国家宽与 AI 场景</a><span>/</span><span class="truncate max-w-[26ch] sm:max-w-none" style="color: var(--text-main);">Netflix 看不了，换美国住宅 IP 有用吗？</span></nav><header class="mt-4 border-b pb-6" style="border-color: var(--border-color);"><div class="flex flex-wrap items-center gap-2 text-xs"><a href="/categories/residential-ip/" class="nm-badge-accent rounded-full px-2.5 py-0.5 font-semibold no-underline">美国家宽与 AI 场景</a><span style="color: var(--text-soft);">发布：2026-12-15</span></div><h1 class="mt-3 max-w-4xl text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-[2.2rem] lg:leading-[1.25]" style="color: var(--text-main);">Netflix 看不了，换美国住宅 IP 有用吗？</h1></header><!-- 移动端折叠目录（仅在 < lg 显示，避免挤占首屏） --><details class="nm-card mt-6 p-4 lg:hidden"><summary class="cursor-pointer text-sm font-bold" style="color: var(--text-main);">文章目录（共 4 节）</summary><nav aria-label="文章目录（移动端）" class="mt-3 border-t pt-3" style="border-color: var(--border-color);"><ul class="m-0 list-none space-y-2 p-0 text-sm"><li class><a href="#只有一部片搜不到" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">只有一部片搜不到</a></li><li class><a href="#netflix-提示-e106先看错误原文" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">Netflix 提示 E106，先看错误原文</a></li><li class><a href="#电视看-4k-总缓冲怎么办" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">电视看 4K 总缓冲怎么办？</a></li><li class><a href="#检测显示美区能说明什么" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">检测显示美区，能说明什么？</a></li></ul></nav></details><div class="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_230px] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_250px] xl:gap-12"><!-- 左侧正文主体 --><article class="min-w-0"><div class="nm-prose"><p>昨晚还在电视上追的剧，今天打开 Netflix，连片名都搜不到了。先试着点开另一部片。如果能正常播放，看看电视上用的还是不是昨晚那份个人资料。</p>
+<p>要是点开别的片时跳出代理提示，就记下屏幕上的错误代码。如果片子能播，看了半集才开始频繁缓冲，就在这台电视上测网速。这几种情况都不值得你先花钱买美国住宅 IP。</p>
+<h2 id="只有一部片搜不到">只有一部片搜不到</h2>
+<p>如果还能找到前几季，唯独少了刚开播的新一季，先看开播消息说的是哪个地区。同一部剧在各地的上线时间可能不同。新一季在你所在地还没上线，换 IP 也不会让它在当地提前开播。</p>
+<p>整部剧突然消失，原因就多一些。<a href="https://help.netflix.com/zh-cn/node/125344">Netflix 关于影片缺失的说明</a>提到，除了当地版权，个人资料里的语言、年龄分级和已屏蔽片目也会影响搜索结果。使用 VPN 还可能让你只能看到全球发行的作品。</p>
+<p>可以请账号管理人核实当前个人资料的观看范围。如果开了 VPN，先关掉再搜。确认个人资料允许观看，直连时却依然找不到，就把片名、季数和实际所在地告诉 Netflix 客服，请他们核实当地片库。</p>
+<h2 id="netflix-提示-e106先看错误原文">Netflix 提示 E106，先看错误原文</h2>
+<p>看到“代理”两个字，先把提示原文和代码一起记下来。遇到 E106，Netflix 建议你关闭 VPN 或代理。即便买到的美国 IP 确实来自住宅宽带，使用它的代理服务仍可能遇到同样的提示。</p>
+<p>Disney+ 和 Hulu 也有类似的报错，排查时还要留意当地有没有这项服务，以及设备是否受支持。</p>
+<table>
+<thead>
+<tr>
+<th>屏幕上的代码</th>
+<th>平台列出的可能原因</th>
+<th>先做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://help.netflix.com/zh-cn/node/277">Netflix E106</a></td>
+<td>检测到 VPN 或代理</td>
+<td>关闭 VPN 或代理后重试</td>
+</tr>
+<tr>
+<td><a href="https://help.disneyplus.com/article/disneyplus-error-73">Disney+ 73</a></td>
+<td>当地不提供服务，或使用了 VPN、IP 匿名服务</td>
+<td>确认所在地受支持，停用这类服务后重启应用</td>
+</tr>
+<tr>
+<td><a href="https://help.hulu.com/article/hulu-anonymous-proxy-error">Hulu P-EDU101</a></td>
+<td>地区或设备不受支持，使用了匿名代理等</td>
+<td>在美国服务范围内，关闭代理，用受支持的设备和官方应用重试</td>
+</tr>
+</tbody>
+</table>
+<p>家里没开代理，电视仍然报 E106，可以让手机和电视连同一个 Wi-Fi，打开 fast.com，等测速结束后点“显示更多信息”。这次要看的是<strong>客户端所在地区和 IP 地址</strong>，先不用管网速有多快。</p>
+<p>手机上看到的是手机这次连接的结果。先确认它没有切回移动数据，也没有单独开启 VPN。显示的地区和实际所在地不符，或者地区相符却反复报错，都可以把读数和报错时间告诉宽带商，请他们核对这条宽带的公网 IP。</p>
+<h2 id="电视看-4k-总缓冲怎么办">电视看 4K 总缓冲怎么办？</h2>
+<p>手机连家里的 Wi-Fi 测得很快，坐回沙发看剧却还是转圈。这时更有用的读数来自电视本身。等下次卡顿时，在电视的 Netflix 应用里检查网络连接，记下时间和速度。</p>
+<p>对照 <a href="https://help.netflix.com/zh-cn/node/306">Netflix 的网速建议</a>，看看电视上的读数能否稳定达到你想看的清晰度所需的水平。</p>
+<table>
+<thead>
+<tr>
+<th>单路播放</th>
+<th style="text-align:right">建议的稳定网速</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>720p 高清</td>
+<td style="text-align:right">3 Mbps 或以上</td>
+</tr>
+<tr>
+<td>1080p 全高清</td>
+<td style="text-align:right">5 Mbps 或以上</td>
+</tr>
+<tr>
+<td>4K 超高清</td>
+<td style="text-align:right">15 Mbps 或以上</td>
+</tr>
+</tbody>
+</table>
+<p>这张表不能用来推算一部片的实际流量。</p>
+<p>举个假设的例子。晚上看 4K 时，电视测到 8 Mbps，手机在电视旁连同一个 Wi-Fi 测到 60 Mbps。电视的读数低于 4K 建议值，但凭这两次测速，还看不出升级宽带能不能解决问题。</p>
+<p>如果方便接网线，先把电视接到同一台路由器上，在相近时段重测，再放刚才那一集。假如接线后电视能稳定测到 25 Mbps，看片也顺畅了，可以继续用网线，或改善电视附近的 Wi-Fi 覆盖，<strong>宽带套餐先不用动</strong>。</p>
+<p>要是接线后电视和同网其他设备每到晚上都慢，把白天、晚上的测速记录交给宽带商排查。反过来，电视在卡顿时多次测速都够快，只有某一集在同一处反复卡住，就记下集数和播放进度，找 Netflix 核查。</p>
+<h2 id="检测显示美区能说明什么">检测显示美区，能说明什么？</h2>
+<p><a href="/posts/nodemach-cn2-gia-review/">NodeMach CN2 GIA 评测</a>里有个容易看混的例子。测试的那台 Lite 服务器，五家 IP 数据库都把它归为机房用途，Check.Place 和 check.unlock.media 两个脚本却都给出了 Netflix 美区的结果。</p>
+<p>两项结果可以同时成立。数据库给 IP 的用途分类，脚本记录当时在这台服务器上识别到的地区。两份报告都没有实际播放记录，看不出你想追的那部剧能不能搜到，也看不出晚上播一集会卡几次。</p>
+<p>想租一个月试试看，还得算上试错的费用。按 <a href="/posts/nodemach-pricing-and-buy/">NodeMach 购买教程</a>里列出的退款条件，商家没有免费试用，也不会因为第三方查询的 IP 归属地或测速结果不满意而原路退款。</p>
+<p><strong>单为看剧，不建议买美国住宅代理或 VPS。</strong></p>
+<p>换个地址既不能替你取得影片的观看授权，也改善不了客厅里那段不稳定的 Wi-Fi。如果电视接上网线就能顺畅看完一集，这次排查就可以到此为止。</p></div><section class="mt-10 border-t pt-6" style="border-color: var(--border-color);"><h2 id="faq" class="text-xl font-bold" style="color: var(--text-main);">常见疑问（FAQ）</h2><div class="mt-4 space-y-3"><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">Netflix 广告版和直播活动支持 VPN 吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">两者都不支持 VPN。如果你在当地有观看权限，请关闭 VPN 后再试。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">出门旅行后少了几部剧，账号出问题了吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">仅凭片单变化还判断不了。各地的上映时间和版权可能不同，可以向 Netflix 确认这几部剧在旅行目的地是否可看。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">电视测速超过 15 Mbps，就一定能看 4K 吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">不能保证。15 Mbps 是 Netflix 对单路 4K 播放的稳定网速建议。一次测速只反映当时的连接情况，也看不出这部片在你的设备上实际播到了什么清晰度。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">Hulu 官方应用也报 P-EDU101，可能是误报吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">有可能。Hulu 提到 IP 地址过去的代理使用记录也可能触发提示。在美国服务范围内使用受支持的设备、确认未开代理后仍报错，可以把报错原文和设备型号交给 Hulu 客服核查。</p></div></div></section><div class="my-6 rounded-xl border px-4 py-3 text-xs leading-relaxed" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-soft);"><strong style="color: var(--text-main);">阅读说明：</strong>本文涉及的商家推荐链接（<code class="nm-mono">/go/*</code>）可能包含联盟推广参数，通过这些链接购买不会增加你的费用，具体以官网实时价格与条款为准。详情见<a href="/disclosure/" class="underline" style="color: var(--accent);">联盟披露与免责声明</a>。</div><!-- 移动端专属文末决策卡与相关推荐（桌面端放在右侧栏） --><div class="mt-10 space-y-6 lg:hidden"><aside class="nm-card nm-card-highlight p-5"><div class="text-xs font-semibold" style="color: var(--accent);">选型参考入口</div><h2 class="mt-1 text-base font-bold" style="color: var(--text-main);">买服务器前先看播放提示</h2><p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">美国住宅 IP 和 VPS 都不能保证 Netflix 播放。若只是为了看剧，不建议购买。</p><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary mt-4 inline-flex w-full items-center justify-center px-4 py-2.5 text-sm no-underline">
+                  前往 NodeMach 官网 →
+                </a></aside><section class="nm-card p-5"><h2 class="text-sm font-bold" style="color: var(--text-main);">同栏目延伸阅读</h2><ul class="mt-3 m-0 list-none space-y-2.5 p-0 text-sm"><li><a href="/posts/amazon-seller-us-ip-guide/" class="no-underline hover:underline" style="color: var(--accent);">亚马逊美国站需要一店一个住宅 IP 吗？</a></li><li><a href="/posts/facebook-ads-us-ip-setup/" class="no-underline hover:underline" style="color: var(--accent);">Facebook 广告账户受限，换美国住宅 IP 有用吗？</a></li><li><a href="/posts/google-search-us-access-guide/" class="no-underline hover:underline" style="color: var(--accent);">Google 搜索反复提示异常流量，要换美国住宅 IP 吗？</a></li></ul></section></div></article><!-- 桌面端右侧粘性侧边栏：轻量无框目录 + 单卡克制 CTA + 相关推荐 --><aside class="hidden lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-6" aria-label="文章导航与选型辅助"><div class="pl-1"><div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-soft);">本文目录</div><nav aria-label="文章目录" class="mt-3 max-h-[42vh] overflow-y-auto pr-1"><ul class="m-0 list-none space-y-1.5 border-l p-0 text-xs" style="border-color: var(--border-color);"><li><a href="#只有一部片搜不到" data-toc-link="只有一部片搜不到" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">只有一部片搜不到</a></li><li><a href="#netflix-提示-e106先看错误原文" data-toc-link="netflix-提示-e106先看错误原文" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">Netflix 提示 E106，先看错误原文</a></li><li><a href="#电视看-4k-总缓冲怎么办" data-toc-link="电视看-4k-总缓冲怎么办" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">电视看 4K 总缓冲怎么办？</a></li><li><a href="#检测显示美区能说明什么" data-toc-link="检测显示美区能说明什么" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">检测显示美区，能说明什么？</a></li></ul></nav></div><div class="rounded-xl border p-4" style="background-color: var(--bg-surface); border-color: var(--border-strong);"><div class="text-[11px] font-semibold" style="color: var(--accent);">选型参考入口</div><h2 class="mt-1 text-sm font-bold leading-snug" style="color: var(--text-main);">买服务器前先看播放提示</h2><p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">美国住宅 IP 和 VPS 都不能保证 Netflix 播放。若只是为了看剧，不建议购买。</p><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary mt-3 inline-flex w-full items-center justify-center px-3.5 py-2 text-xs no-underline">
+            前往 NodeMach 官网 →
+          </a><p class="mt-2 mb-0 text-[11px] leading-normal" style="color: var(--text-soft);">提示：具体退款与付款限制请以本文核对条款为准。</p></div><div class="border-t pt-4 pl-1" style="border-color: var(--border-color);"><div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-soft);">相关文章</div><ul class="mt-2.5 m-0 list-none space-y-2 p-0 text-xs leading-relaxed"><li><a href="/posts/amazon-seller-us-ip-guide/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">亚马逊美国站需要一店一个住宅 IP 吗？</a></li><li><a href="/posts/facebook-ads-us-ip-setup/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">Facebook 广告账户受限，换美国住宅 IP 有用吗？</a></li><li><a href="/posts/google-search-us-access-guide/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">Google 搜索反复提示异常流量，要换美国住宅 IP 吗？</a></li></ul></div></aside></div></div><script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-toc-link]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      var map = {};
+      links.forEach(function (el) {
+        map[el.getAttribute('data-toc-link')] = el;
+      });
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (l) { l.classList.remove('is-active'); });
+              var target = map[entry.target.id];
+              if (target) target.classList.add('is-active');
+            }
+          });
+        },
+        { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+      );
+      Object.keys(map).forEach(function (id) {
+        var heading = document.getElementById(id);
+        if (heading) observer.observe(heading);
+      });
+    })();
+  </script></main><footer class="mt-16 border-t py-10" style="background-color: var(--bg-surface); border-color: var(--border-color);"><div class="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3 sm:px-6"><div><div class="text-sm font-bold" style="color: var(--text-main);">NodeMach 指南（nodemachguide）</div><p class="mt-2 text-xs leading-relaxed" style="color: var(--text-soft);">专注 NodeMach（原 VIRCS）及互补美国 VPS 商家的垂直选型与配置决策，如实说明不退款条款、支付限制与节点库存现状。</p></div><div><div class="text-sm font-semibold" style="color: var(--text-main);">网站栏目</div><ul class="mt-2 list-none space-y-1.5 p-0 text-xs"><li><a href="/categories/nodemach-reviews/" class="no-underline hover:underline" style="color: var(--text-muted);">NodeMach 评测</a></li><li><a href="/categories/cn2-gia/" class="no-underline hover:underline" style="color: var(--text-muted);">CN2 GIA 线路</a></li><li><a href="/categories/residential-ip/" class="no-underline hover:underline" style="color: var(--text-muted);">美国家宽与 AI 场景</a></li><li><a href="/categories/tutorials/" class="no-underline hover:underline" style="color: var(--text-muted);">使用教程</a></li><li><a href="/categories/addons/" class="no-underline hover:underline" style="color: var(--text-muted);">美国号码与 Mac mini</a></li></ul></div><div><div class="text-sm font-semibold" style="color: var(--text-main);">说明与合规</div><ul class="mt-2 list-none space-y-1.5 p-0 text-xs"><li><a href="/about/" class="no-underline hover:underline" style="color: var(--text-muted);">关于与评测边界</a></li><li><a href="/disclosure/" class="no-underline hover:underline" style="color: var(--text-muted);">联盟推广披露与免责</a></li><li><a href="/privacy/" class="no-underline hover:underline" style="color: var(--text-muted);">隐私政策</a></li></ul></div></div><div class="mx-auto mt-8 max-w-6xl border-t px-4 pt-6 text-xs leading-relaxed sm:px-6" style="border-color: var(--border-color); color: var(--text-soft);">联盟推广说明：本站部分商家入口通过站内统一跳转链接（<code class="nm-mono">/go/*</code>）前往服务商官网并包含联盟归因参数。通过这些链接购买不会增加你的额外费用，具体套餐配置、实时价格与退款政策以官网为准。详情见 <a href="/disclosure/" class="underline" style="color: var(--accent);">联盟披露声明</a>。</div></footer><script>
+      (function () {
+        var btn = document.getElementById('mobile-menu-btn');
+        var panel = document.getElementById('mobile-menu-panel');
+        if (btn && panel) {
+          btn.addEventListener('click', function () {
+            var isOpen = !panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          });
+        }
+      })();
+    </script></body></html>

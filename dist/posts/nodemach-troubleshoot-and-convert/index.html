@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>NodeMach 代理连不上怎么办？排查步骤和补时条件 | NodeMach 指南</title><meta name="description" content="NodeMach 代理连不上，怎样判断该更新配置、换 IP 还是报修？对照面板和本机检测结果排查，了解误购住宅 VPS 转代理的条件。附工单模板和断线 3 小时、4 小时、24 小时的补时算例。"><link rel="canonical" href="https://nodemachguide.github.io/posts/nodemach-troubleshoot-and-convert/"><link rel="sitemap" href="/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"NodeMach 代理连不上怎么办？排查步骤和补时条件","description":"NodeMach 代理连不上，怎样判断该更新配置、换 IP 还是报修？对照面板和本机检测结果排查，了解误购住宅 VPS 转代理的条件。附工单模板和断线 3 小时、4 小时、24 小时的补时算例。","datePublished":"2026-12-15T00:00:00.000Z","dateModified":"2026-12-15T00:00:00.000Z","author":{"@type":"Organization","name":"NodeMach 指南","url":"https://nodemachguide.github.io"},"publisher":{"@type":"Organization","name":"NodeMach 指南","url":"https://nodemachguide.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://nodemachguide.github.io/posts/nodemach-troubleshoot-and-convert/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nodemachguide.github.io/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://nodemachguide.github.io/categories/tutorials/"},{"@type":"ListItem","position":3,"name":"NodeMach 代理连不上怎么办？排查步骤和补时条件","item":"https://nodemachguide.github.io/posts/nodemach-troubleshoot-and-convert/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"专线隧道能和高速代理互转吗？","acceptedAnswer":{"@type":"Answer","text":"不能。专线隧道和 CN2 GIA 都不支持转换。高速代理的静态和动态两种类型之间可以免费互转一次。"}},{"@type":"Question","name":"高速代理换了协议，原来的配置还能用吗？","acceptedAnswer":{"@type":"Answer","text":"旧配置会失效。到产品详情的「基本信息」重新获取配置，在每台设备上更新，检查客户端选用的协议是否与新配置一致。"}},{"@type":"Question","name":"逾期暂停后续了费，服务还没恢复怎么办？","acceptedAnswer":{"@type":"Answer","text":"主动提交客服工单，写明产品编号、续费时间和仍未恢复的情况。此类问题按受影响的天数处理。"}},{"@type":"Question","name":"补时能抵扣另一张订单的费用吗？","acceptedAnswer":{"@type":"Answer","text":"不能。补时只延长受影响订单的到期日，不能跨订单抵扣，也不能折现。"}}]}</script><link rel="stylesheet" href="/_astro/BaseLayout.DKsSvBdc.css"></head><body class="flex min-h-screen flex-col"><header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: var(--bg-header); border-color: var(--border-color);"><div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6"><a href="/" class="flex min-w-0 items-center gap-2.5 no-underline" style="color: var(--text-main);"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white" style="background-color: var(--accent);">NM</span><span class="flex min-w-0 flex-col leading-tight"><span class="whitespace-nowrap text-sm font-bold tracking-tight sm:text-base">NodeMach 指南</span><span class="hidden text-[11px] sm:block" style="color: var(--text-soft);">CN2 GIA 与美国家宽选型参考</span></span></a><nav class="hidden items-center gap-4 text-sm font-medium xl:flex" aria-label="主导航"><a href="/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-main);">首页</a><a href="/plans/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">套餐汇总</a><a href="/categories/nodemach-reviews/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">NodeMach 评测</a><a href="/categories/cn2-gia/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">CN2 GIA 线路</a><a href="/categories/residential-ip/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">美国家宽与 AI</a><a href="/categories/tutorials/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">使用教程</a><a href="/categories/addons/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">号码与 Mac</a><a href="/about/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">关于</a></nav><div class="flex shrink-0 items-center gap-2"><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-flex items-center whitespace-nowrap px-2.5 py-1.5 text-xs no-underline sm:px-3.5"><span class="sm:hidden">直达官网</span><span class="hidden sm:inline">前往 NodeMach 官网 →</span></a><button id="mobile-menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-menu-panel" class="nm-btn-secondary inline-flex items-center justify-center px-2.5 py-1.5 text-xs xl:hidden">菜单</button></div></div><div id="mobile-menu-panel" class="hidden border-t px-4 py-3 xl:hidden" style="background-color: var(--bg-surface); border-color: var(--border-color);"><nav class="flex flex-col gap-1 text-sm font-medium" aria-label="移动端导航"><a href="/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-main);">首页</a><a href="/plans/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">套餐汇总</a><a href="/categories/nodemach-reviews/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">NodeMach 评测</a><a href="/categories/cn2-gia/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">CN2 GIA 线路</a><a href="/categories/residential-ip/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">美国家宽与 AI 场景</a><a href="/categories/tutorials/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">使用教程</a><a href="/categories/addons/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">美国号码与 Mac mini</a><a href="/about/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">关于与测试说明</a><a href="/disclosure/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">联盟披露声明</a><div class="mt-2 border-t pt-2.5" style="border-color: var(--border-color);"><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-flex w-full items-center justify-center px-4 py-2 text-xs no-underline">
+              前往 NodeMach 官网选购 →
+            </a></div></nav></div></header><main class="flex-1"><div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-11"><nav aria-label="面包屑导航" class="flex flex-wrap items-center gap-1.5 text-xs" style="color: var(--text-soft);"><a href="/" class="no-underline hover:underline" style="color: var(--text-soft);">首页</a><span>/</span><a href="/categories/tutorials/" class="no-underline hover:underline" style="color: var(--text-soft);">使用教程</a><span>/</span><span class="truncate max-w-[26ch] sm:max-w-none" style="color: var(--text-main);">NodeMach 代理连不上怎么办？排查步骤和补时条件</span></nav><header class="mt-4 border-b pb-6" style="border-color: var(--border-color);"><div class="flex flex-wrap items-center gap-2 text-xs"><a href="/categories/tutorials/" class="nm-badge-accent rounded-full px-2.5 py-0.5 font-semibold no-underline">使用教程</a><span style="color: var(--text-soft);">发布：2026-12-15</span></div><h1 class="mt-3 max-w-4xl text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-[2.2rem] lg:leading-[1.25]" style="color: var(--text-main);">NodeMach 代理连不上怎么办？排查步骤和补时条件</h1></header><!-- 移动端折叠目录（仅在 < lg 显示，避免挤占首屏） --><details class="nm-card mt-6 p-4 lg:hidden"><summary class="cursor-pointer text-sm font-bold" style="color: var(--text-main);">文章目录（共 5 节）</summary><nav aria-label="文章目录（移动端）" class="mt-3 border-t pt-3" style="border-color: var(--border-color);"><ul class="m-0 list-none space-y-2 p-0 text-sm"><li class><a href="#先看哪些设备连不上" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">先看哪些设备连不上</a></li><li class><a href="#诊断成功为什么自己还是连不上" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">诊断成功，为什么自己还是连不上？</a></li><li class><a href="#换-ip-后要更新哪些配置" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">换 IP 后要更新哪些配置？</a></li><li class><a href="#买错住宅-vps-能免费转成代理吗" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">买错住宅 VPS 能免费转成代理吗？</a></li><li class><a href="#断线多久能补时附报修工单模板" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">断线多久能补时？附报修工单模板</a></li></ul></nav></details><div class="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_230px] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_250px] xl:gap-12"><!-- 左侧正文主体 --><article class="min-w-0"><div class="nm-prose"><p>昨天还能正常用，今天 NodeMach 代理连不上了，手机和电脑都报错。两台设备要是连着同一个 Wi-Fi，家里的网络出问题也会让它们一起掉线。先记下断线时间和报错原文，别急着重置密码或付费换 IP。</p>
+<h2 id="先看哪些设备连不上">先看哪些设备连不上</h2>
+<p>打开会员中心的「已购产品」，点进出问题的那一单，查看产品名称和状态。显示暂停就先核实原因。要是你之前手动关过高速代理连接，到「高级设置」里把连接开关重新打开。</p>
+<p>专线隧道还要查一项，看看自己有没有设每日流量上限。专线流量在有效期内累计，不按月清零。<strong>即使总流量还有剩余，当天用到上限也会停用</strong>，次日才恢复。</p>
+<p>产品状态正常，再挑一个平时能通过这条代理打开的网站，用手机和电脑分别试一次。</p>
+<table>
+<thead>
+<tr>
+<th>你看到的情况</th>
+<th>先查哪里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同一网络下只有一台连不上</td>
+<td>对照「基本信息」，逐项核对这台设备的协议、地址、端口和登录凭据</td>
+</tr>
+<tr>
+<td>所有设备都连不上</td>
+<td>核对最近改过的代理设置，再检查这些设备是否共用一个网络</td>
+</tr>
+<tr>
+<td>只有一个网站打不开</td>
+<td>确认其他网站也在走这条代理，记下出问题的网站返回的具体提示</td>
+</tr>
+</tbody>
+</table>
+<p>高速代理换协议、重置凭据、换 IP 或更换类型后，旧配置都会失效。回到「基本信息」取新配置，先在一台设备上重新导入，试通后再更新其余设备。</p>
+<h2 id="诊断成功为什么自己还是连不上">诊断成功，为什么自己还是连不上？</h2>
+<p>在高速代理的「诊断工具」里，选 SOCKS5 或 HTTP，点「开始测试」。<a href="https://nodemach.com/docs/6">NodeMach 的排查说明</a>里有个容易忽略的细节，发起访问的是一台美国服务器，它会通过你的代理打开 IP 查询网站。</p>
+<p><strong>测试成功并返回出口 IP，只能说明当时从这台美国服务器经代理到查询网站这段路走得通。</strong> 高速代理仅保障美国地区使用，跨国直连不通时需要自备中转。</p>
+<p>你家里的电脑能不能连到代理入口，还得在本机试。</p>
+<p>打开 NodeMach 客户端，点「检测」，看服务状态、本机网络、入口、线路和出口 IP 哪一项报错。首页显示出口 IP「已核对」后，再打开原来访问不了的网站。电脑上如果只有某个应用不通，检查它是否走了代理，比如分流规则有没有让它直连。</p>
+<p>假设面板测试成功，手机上的检测却卡在入口。先确认代理白名单允许 Wi-Fi 和移动网络各自的来源 IP，没开白名单就跳过这一步。然后用同一部手机、同一份配置，只把 Wi-Fi 切到移动网络，再点一次「检测」。</p>
+<p>如果用移动网络能打开原来的网站，切回 Wi-Fi 又失败，就先查家里的网络。代理白名单看的是你连进来时的来源 IP，换代理的出口 IP 并不会改变这个来源。</p>
+<p>两种网络都失败，就重新核对最新配置和白名单。仍然不通，哪怕面板显示成功，也可以把两次本机检测的结果和面板记录一起发给客服。</p>
+<p>面板测试失败也可能是查询网站限制了访问。保持设备和代理不变，换几个网站试试。若多个网站都打不开，本机检测也报错，就把两边的结果一起交给客服核查。</p>
+<h2 id="换-ip-后要更新哪些配置">换 IP 后要更新哪些配置？</h2>
+<p>换 IP 的费用已经付了，怎么还在用旧地址？回到「基本信息」看一眼，<strong>选定新 IP 后才会切换</strong>。一旦切换，旧地址就失效了，代理和隧道的连接信息也会整套重新生成。</p>
+<ol>
+<li>从「基本信息」重新获取完整配置，在所有用这条连接的设备上重新导入。</li>
+<li>重新连接，在客户端首页核对出口 IP，确认显示的是新地址。</li>
+<li>如果业务系统只允许指定 IP 访问，把业务白名单里的旧出口换成新地址，再试原来的操作。</li>
+</ol>
+<p>还没付费的话，先看看目标网站具体报了什么错。比如你自己的业务系统提示「来源 IP 不在允许列表」，可以把系统记录的来源 IP 和客户端显示的出口 IP 对一下。两者一致时，更新业务白名单可能就够了。</p>
+<p>只有确认当前出口受限、业务允许改用其他地址时，才值得考虑换 IP。</p>
+<p>在产品详情的「升级配置」里点<a href="https://www.nodemach.com/zh/docs/77">更换 IP</a>，先看页面上有没有免费更换资格卡。即使看到了卡片，系统还得根据巡检结果判断能不能换。符合条件的，系统会随机分配一个 IP。可以自选 IP 的免费权益另算。付费只换 IP 不会延长到期日，想一起续费再选续费周期。</p>
+<h2 id="买错住宅-vps-能免费转成代理吗">买错住宅 VPS 能免费转成代理吗？</h2>
+<p>住宅云服务器<strong>尚未使用流量</strong>时，可以免费转成同价位的高速代理，每个订单限一次。误购不能原路退款。</p>
+<p>决定前先分清<a href="/posts/res-ip-vs-vps-vs-proxy/">住宅 IP、住宅 VPS 和代理的区别</a>。还要在服务器上运行程序，只是登录不上去的话，保留原机，按 <a href="/posts/nodemach-zerotrust-setup/">NodeMach 住宅云服务器零信任连接教程</a>排查。</p>
+<p><strong>确认转换后，原服务器会被销毁，无法撤销。</strong> 文件、白名单和端口转发都不会保留。先确认需要的数据在别处有能恢复的副本。如果还有文件要从机器里传出来，先发工单问清这次传输是否影响免费转换资格，等客服答复后再动数据。</p>
+<p>确认可以放弃原机后，按<a href="https://www.nodemach.com/zh/docs/64">官方转换说明</a>进入产品详情的「高级设置」→「更换类型」，查看剩余机会，选择静态或动态代理，核对转换摘要。没有剩余机会、价格不符或还需要原 IP，都先停在这一步。</p>
+<p>转换后带宽档位和到期日不变，原 IP 失效，系统会随机分配一个新 IP。到「基本信息」取新代理配置，导入客户端后核对出口。</p>
+<h2 id="断线多久能补时附报修工单模板">断线多久能补时？附报修工单模板</h2>
+<p>不必等满 3 小时才报修。按 <a href="https://www.nodemach.com/terms/service">NodeMach 服务条款第 4 节</a>，补时要看 NodeMach 的监控是否确认商家或上游故障导致了<strong>整条线路中断</strong>。你记下的断线时间能帮客服查记录，实际补多久要按监控结果算。</p>
+<table>
+<thead>
+<tr>
+<th>故障情况</th>
+<th>补时规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计划维护、自己的配置错误、第三方平台限制或跨境网络波动</td>
+<td>不计入补时</td>
+</tr>
+<tr>
+<td>线路正常，仅个别网站或功能不可用</td>
+<td>不补时</td>
+</tr>
+<tr>
+<td>符合条件的整线中断不超过 3 小时</td>
+<td>不补时</td>
+</tr>
+<tr>
+<td>超过 3 小时但不足 24 小时</td>
+<td>顺延 1 天</td>
+</tr>
+<tr>
+<td>达到或超过 24 小时</td>
+<td>按中断天数的两倍补时</td>
+</tr>
+</tbody>
+</table>
+<p>假设监控确认上游故障导致整条线路从上午 9 点起中断，且不涉及表里的例外。中午 12 点修好，刚好 3 小时，不补时。下午 1 点修好，断了 4 小时，补 1 天。如果到次日上午 9 点才恢复，整 24 小时，补 2 天。</p>
+<p>在会员中心左侧打开「客服工单」，可以复制下面这段，没测过的项目写「未测」。附客户端检测报告前，先检查并遮住个人信息、密码和订阅链接。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="text"><code><span class="line"><span>请帮忙核查产品编号【填写编号】的连接故障。</span></span>
+<span class="line"><span>产品类型【高速代理或专线隧道】  产品状态【填写状态】</span></span>
+<span class="line"><span>首次发现【日期、时间、时区】  恢复时间【仍未恢复或填写时间】</span></span>
+<span class="line"><span>影响范围【哪些设备、哪些网络、一个或多个网站】</span></span>
+<span class="line"><span>最近改动【是否换过协议、凭据、IP 或产品类型】</span></span>
+<span class="line"><span>面板连通性测试【协议、结果或不适用】</span></span>
+<span class="line"><span>客户端检测【报错环节和提示】  换网复测【结果】</span></span>
+<span class="line"><span>请确认对应时段的线路监控记录，以及是否符合补时条件。</span></span></code></pre>
+<p>修复后，回到原来的网络，用同一台设备重试原来失败的操作。符合补时条件时，NodeMach 通常会在修复后三天内发邮件通知并延长到期日。你可以回到产品详情，核对到期日顺延了几天。</p></div><section class="mt-10 border-t pt-6" style="border-color: var(--border-color);"><h2 id="faq" class="text-xl font-bold" style="color: var(--text-main);">常见疑问（FAQ）</h2><div class="mt-4 space-y-3"><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">专线隧道能和高速代理互转吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">不能。专线隧道和 CN2 GIA 都不支持转换。高速代理的静态和动态两种类型之间可以免费互转一次。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">高速代理换了协议，原来的配置还能用吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">旧配置会失效。到产品详情的「基本信息」重新获取配置，在每台设备上更新，检查客户端选用的协议是否与新配置一致。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">逾期暂停后续了费，服务还没恢复怎么办？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">主动提交客服工单，写明产品编号、续费时间和仍未恢复的情况。此类问题按受影响的天数处理。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">补时能抵扣另一张订单的费用吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">不能。补时只延长受影响订单的到期日，不能跨订单抵扣，也不能折现。</p></div></div></section><div class="my-6 rounded-xl border px-4 py-3 text-xs leading-relaxed" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-soft);"><strong style="color: var(--text-main);">阅读说明：</strong>本文涉及的商家推荐链接（<code class="nm-mono">/go/*</code>）可能包含联盟推广参数，通过这些链接购买不会增加你的费用，具体以官网实时价格与条款为准。详情见<a href="/disclosure/" class="underline" style="color: var(--accent);">联盟披露与免责声明</a>。</div><!-- 移动端专属文末决策卡与相关推荐（桌面端放在右侧栏） --><div class="mt-10 space-y-6 lg:hidden"><aside class="nm-card nm-card-highlight p-5"><div class="text-xs font-semibold" style="color: var(--accent);">选型参考入口</div><h2 class="mt-1 text-base font-bold" style="color: var(--text-main);">NodeMach 连接故障报修</h2><p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">登录会员中心查看已购产品。提交客服工单时，附上产品编号和两端检测结果。</p><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary mt-4 inline-flex w-full items-center justify-center px-4 py-2.5 text-sm no-underline">
+                  前往 NodeMach 官网 →
+                </a></aside><section class="nm-card p-5"><h2 class="text-sm font-bold" style="color: var(--text-main);">同栏目延伸阅读</h2><ul class="mt-3 m-0 list-none space-y-2.5 p-0 text-sm"><li><a href="/posts/nodemach-app-and-clients/" class="no-underline hover:underline" style="color: var(--accent);">NodeMach App 怎么用？从下载安装到核对出口 IP</a></li><li><a href="/posts/nodemach-pricing-and-buy/" class="no-underline hover:underline" style="color: var(--accent);">NodeMach 多少钱？从选套餐到付款的购买教程</a></li><li><a href="/posts/nodemach-zerotrust-setup/" class="no-underline hover:underline" style="color: var(--accent);">NodeMach 零信任怎么设置？从选模式到登录住宅 VPS</a></li></ul></section></div></article><!-- 桌面端右侧粘性侧边栏：轻量无框目录 + 单卡克制 CTA + 相关推荐 --><aside class="hidden lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-6" aria-label="文章导航与选型辅助"><div class="pl-1"><div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-soft);">本文目录</div><nav aria-label="文章目录" class="mt-3 max-h-[42vh] overflow-y-auto pr-1"><ul class="m-0 list-none space-y-1.5 border-l p-0 text-xs" style="border-color: var(--border-color);"><li><a href="#先看哪些设备连不上" data-toc-link="先看哪些设备连不上" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">先看哪些设备连不上</a></li><li><a href="#诊断成功为什么自己还是连不上" data-toc-link="诊断成功为什么自己还是连不上" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">诊断成功，为什么自己还是连不上？</a></li><li><a href="#换-ip-后要更新哪些配置" data-toc-link="换-ip-后要更新哪些配置" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">换 IP 后要更新哪些配置？</a></li><li><a href="#买错住宅-vps-能免费转成代理吗" data-toc-link="买错住宅-vps-能免费转成代理吗" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">买错住宅 VPS 能免费转成代理吗？</a></li><li><a href="#断线多久能补时附报修工单模板" data-toc-link="断线多久能补时附报修工单模板" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">断线多久能补时？附报修工单模板</a></li></ul></nav></div><div class="rounded-xl border p-4" style="background-color: var(--bg-surface); border-color: var(--border-strong);"><div class="text-[11px] font-semibold" style="color: var(--accent);">选型参考入口</div><h2 class="mt-1 text-sm font-bold leading-snug" style="color: var(--text-main);">NodeMach 连接故障报修</h2><p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">登录会员中心查看已购产品。提交客服工单时，附上产品编号和两端检测结果。</p><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary mt-3 inline-flex w-full items-center justify-center px-3.5 py-2 text-xs no-underline">
+            前往 NodeMach 官网 →
+          </a><p class="mt-2 mb-0 text-[11px] leading-normal" style="color: var(--text-soft);">提示：具体退款与付款限制请以本文核对条款为准。</p></div><div class="border-t pt-4 pl-1" style="border-color: var(--border-color);"><div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-soft);">相关文章</div><ul class="mt-2.5 m-0 list-none space-y-2 p-0 text-xs leading-relaxed"><li><a href="/posts/nodemach-app-and-clients/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">NodeMach App 怎么用？从下载安装到核对出口 IP</a></li><li><a href="/posts/nodemach-pricing-and-buy/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">NodeMach 多少钱？从选套餐到付款的购买教程</a></li><li><a href="/posts/nodemach-zerotrust-setup/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">NodeMach 零信任怎么设置？从选模式到登录住宅 VPS</a></li></ul></div></aside></div></div><script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-toc-link]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      var map = {};
+      links.forEach(function (el) {
+        map[el.getAttribute('data-toc-link')] = el;
+      });
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (l) { l.classList.remove('is-active'); });
+              var target = map[entry.target.id];
+              if (target) target.classList.add('is-active');
+            }
+          });
+        },
+        { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+      );
+      Object.keys(map).forEach(function (id) {
+        var heading = document.getElementById(id);
+        if (heading) observer.observe(heading);
+      });
+    })();
+  </script></main><footer class="mt-16 border-t py-10" style="background-color: var(--bg-surface); border-color: var(--border-color);"><div class="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3 sm:px-6"><div><div class="text-sm font-bold" style="color: var(--text-main);">NodeMach 指南（nodemachguide）</div><p class="mt-2 text-xs leading-relaxed" style="color: var(--text-soft);">专注 NodeMach（原 VIRCS）及互补美国 VPS 商家的垂直选型与配置决策，如实说明不退款条款、支付限制与节点库存现状。</p></div><div><div class="text-sm font-semibold" style="color: var(--text-main);">网站栏目</div><ul class="mt-2 list-none space-y-1.5 p-0 text-xs"><li><a href="/categories/nodemach-reviews/" class="no-underline hover:underline" style="color: var(--text-muted);">NodeMach 评测</a></li><li><a href="/categories/cn2-gia/" class="no-underline hover:underline" style="color: var(--text-muted);">CN2 GIA 线路</a></li><li><a href="/categories/residential-ip/" class="no-underline hover:underline" style="color: var(--text-muted);">美国家宽与 AI 场景</a></li><li><a href="/categories/tutorials/" class="no-underline hover:underline" style="color: var(--text-muted);">使用教程</a></li><li><a href="/categories/addons/" class="no-underline hover:underline" style="color: var(--text-muted);">美国号码与 Mac mini</a></li></ul></div><div><div class="text-sm font-semibold" style="color: var(--text-main);">说明与合规</div><ul class="mt-2 list-none space-y-1.5 p-0 text-xs"><li><a href="/about/" class="no-underline hover:underline" style="color: var(--text-muted);">关于与评测边界</a></li><li><a href="/disclosure/" class="no-underline hover:underline" style="color: var(--text-muted);">联盟推广披露与免责</a></li><li><a href="/privacy/" class="no-underline hover:underline" style="color: var(--text-muted);">隐私政策</a></li></ul></div></div><div class="mx-auto mt-8 max-w-6xl border-t px-4 pt-6 text-xs leading-relaxed sm:px-6" style="border-color: var(--border-color); color: var(--text-soft);">联盟推广说明：本站部分商家入口通过站内统一跳转链接（<code class="nm-mono">/go/*</code>）前往服务商官网并包含联盟归因参数。通过这些链接购买不会增加你的额外费用，具体套餐配置、实时价格与退款政策以官网为准。详情见 <a href="/disclosure/" class="underline" style="color: var(--accent);">联盟披露声明</a>。</div></footer><script>
+      (function () {
+        var btn = document.getElementById('mobile-menu-btn');
+        var panel = document.getElementById('mobile-menu-panel');
+        if (btn && panel) {
+          btn.addEventListener('click', function () {
+            var isOpen = !panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          });
+        }
+      })();
+    </script></body></html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>亚马逊美国站需要一店一个住宅 IP 吗？ | NodeMach 指南</title><meta name="description" content="亚马逊美国站多一个人查库存，店里又添了一个品牌，住宅 IP 就得买两份吗？对照店员权限和多账户要求，拆开两份代理和号码的月租，看看报价里哪些费用可以省下。"><link rel="canonical" href="https://nodemachguide.github.io/posts/amazon-seller-us-ip-guide/"><link rel="sitemap" href="/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"亚马逊美国站需要一店一个住宅 IP 吗？","description":"亚马逊美国站多一个人查库存，店里又添了一个品牌，住宅 IP 就得买两份吗？对照店员权限和多账户要求，拆开两份代理和号码的月租，看看报价里哪些费用可以省下。","datePublished":"2026-12-15T00:00:00.000Z","dateModified":"2026-12-15T00:00:00.000Z","author":{"@type":"Organization","name":"NodeMach 指南","url":"https://nodemachguide.github.io"},"publisher":{"@type":"Organization","name":"NodeMach 指南","url":"https://nodemachguide.github.io"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://nodemachguide.github.io/posts/amazon-seller-us-ip-guide/"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://nodemachguide.github.io/"},{"@type":"ListItem","position":2,"name":"美国家宽与 AI 场景","item":"https://nodemachguide.github.io/categories/residential-ip/"},{"@type":"ListItem","position":3,"name":"亚马逊美国站需要一店一个住宅 IP 吗？","item":"https://nodemachguide.github.io/posts/amazon-seller-us-ip-guide/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"两个卖家共用办公室网络，一定违规吗？","acceptedAnswer":{"@type":"Answer","text":"仅凭共用网络无法判断是否违规。亚马逊工作人员对多账户政策的解释涉及销售区域、业务需要和账户信誉，不能据此给某个办公室的网络安排下结论。"}},{"@type":"Question","name":"出差时换了网络，就得临时租一个美国住宅 IP 吗？","acceptedAnswer":{"@type":"Answer","text":"单凭上述多账户规则，推不出出差就得租住宅 IP。异地办公还要看公司的访问规定和平台当时给出的提示，租用线路也不能保证一定能访问。"}},{"@type":"Question","name":"美国站的联系电话一定要用美国号码吗？","acceptedAnswer":{"@type":"Answer","text":"公开指南要求联系电话带国家代码，单凭这一点不能认定只接受美国号码。具体可用的号码范围以相应业务页面的要求为准。"}},{"@type":"Question","name":"同事离职，原来的电脑交给接手人就行了吗？","acceptedAnswer":{"@type":"Answer","text":"交还电脑和结束授权是两件事。还要核对离职同事原来能访问哪些内容、相关授权是否已收回，以及接手人实际需要哪些权限。"}}]}</script><link rel="stylesheet" href="/_astro/BaseLayout.DKsSvBdc.css"></head><body class="flex min-h-screen flex-col"><header class="sticky top-0 z-40 border-b backdrop-blur-md" style="background-color: var(--bg-header); border-color: var(--border-color);"><div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6"><a href="/" class="flex min-w-0 items-center gap-2.5 no-underline" style="color: var(--text-main);"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-white" style="background-color: var(--accent);">NM</span><span class="flex min-w-0 flex-col leading-tight"><span class="whitespace-nowrap text-sm font-bold tracking-tight sm:text-base">NodeMach 指南</span><span class="hidden text-[11px] sm:block" style="color: var(--text-soft);">CN2 GIA 与美国家宽选型参考</span></span></a><nav class="hidden items-center gap-4 text-sm font-medium xl:flex" aria-label="主导航"><a href="/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-main);">首页</a><a href="/plans/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">套餐汇总</a><a href="/categories/nodemach-reviews/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">NodeMach 评测</a><a href="/categories/cn2-gia/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">CN2 GIA 线路</a><a href="/categories/residential-ip/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">美国家宽与 AI</a><a href="/categories/tutorials/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">使用教程</a><a href="/categories/addons/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">号码与 Mac</a><a href="/about/" class="whitespace-nowrap no-underline transition hover:opacity-80" style="color: var(--text-muted);">关于</a></nav><div class="flex shrink-0 items-center gap-2"><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-flex items-center whitespace-nowrap px-2.5 py-1.5 text-xs no-underline sm:px-3.5"><span class="sm:hidden">直达官网</span><span class="hidden sm:inline">前往 NodeMach 官网 →</span></a><button id="mobile-menu-btn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-menu-panel" class="nm-btn-secondary inline-flex items-center justify-center px-2.5 py-1.5 text-xs xl:hidden">菜单</button></div></div><div id="mobile-menu-panel" class="hidden border-t px-4 py-3 xl:hidden" style="background-color: var(--bg-surface); border-color: var(--border-color);"><nav class="flex flex-col gap-1 text-sm font-medium" aria-label="移动端导航"><a href="/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-main);">首页</a><a href="/plans/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">套餐汇总</a><a href="/categories/nodemach-reviews/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">NodeMach 评测</a><a href="/categories/cn2-gia/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">CN2 GIA 线路</a><a href="/categories/residential-ip/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">美国家宽与 AI 场景</a><a href="/categories/tutorials/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">使用教程</a><a href="/categories/addons/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">美国号码与 Mac mini</a><a href="/about/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">关于与测试说明</a><a href="/disclosure/" class="rounded-lg px-2 py-2 no-underline hover:bg-slate-50" style="color: var(--text-muted);">联盟披露声明</a><div class="mt-2 border-t pt-2.5" style="border-color: var(--border-color);"><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary inline-flex w-full items-center justify-center px-4 py-2 text-xs no-underline">
+              前往 NodeMach 官网选购 →
+            </a></div></nav></div></header><main class="flex-1"><div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-11"><nav aria-label="面包屑导航" class="flex flex-wrap items-center gap-1.5 text-xs" style="color: var(--text-soft);"><a href="/" class="no-underline hover:underline" style="color: var(--text-soft);">首页</a><span>/</span><a href="/categories/residential-ip/" class="no-underline hover:underline" style="color: var(--text-soft);">美国家宽与 AI 场景</a><span>/</span><span class="truncate max-w-[26ch] sm:max-w-none" style="color: var(--text-main);">亚马逊美国站需要一店一个住宅 IP 吗？</span></nav><header class="mt-4 border-b pb-6" style="border-color: var(--border-color);"><div class="flex flex-wrap items-center gap-2 text-xs"><a href="/categories/residential-ip/" class="nm-badge-accent rounded-full px-2.5 py-0.5 font-semibold no-underline">美国家宽与 AI 场景</a><span style="color: var(--text-soft);">发布：2026-12-15</span></div><h1 class="mt-3 max-w-4xl text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-[2.2rem] lg:leading-[1.25]" style="color: var(--text-main);">亚马逊美国站需要一店一个住宅 IP 吗？</h1></header><!-- 移动端折叠目录（仅在 < lg 显示，避免挤占首屏） --><details class="nm-card mt-6 p-4 lg:hidden"><summary class="cursor-pointer text-sm font-bold" style="color: var(--text-main);">文章目录（共 4 节）</summary><nav aria-label="文章目录（移动端）" class="mt-3 border-t pt-3" style="border-color: var(--border-color);"><ul class="m-0 list-none space-y-2 p-0 text-sm"><li class><a href="#多一个人查库存要多开一家店吗" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">多一个人查库存，要多开一家店吗？</a></li><li class><a href="#第二个品牌和第二个卖家账户" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">第二个品牌和第二个卖家账户</a></li><li class><a href="#收到关联通知先把合作记录对上" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">收到关联通知，先把合作记录对上</a></li><li class><a href="#一店一个住宅-ip每月要多花多少钱" class="block py-0.5 no-underline hover:underline" style="color: var(--text-muted);">一店一个住宅 IP，每月要多花多少钱？</a></li></ul></nav></details><div class="mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_230px] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_250px] xl:gap-12"><!-- 左侧正文主体 --><article class="min-w-0"><div class="nm-prose"><p>你在亚马逊美国站经营一家店，最近仓库同事要自己查库存，店里也准备加一个新品牌。找人一问办公设备怎么配，对方按两个品牌报了两套设备的价，每套还要按月付一笔美国住宅 IP 的租金。</p>
+<p>多了一个品牌，就要多租一条线路吗？<strong>亚马逊对卖家账户数量的规定，不能直接换算成一店一个住宅 IP。</strong> 这笔钱值不值得花，得看店里究竟多了什么工作。</p>
+<h2 id="多一个人查库存要多开一家店吗">多一个人查库存，要多开一家店吗？</h2>
+<p>原先每天由运营把库存数发给仓库，现在改成仓库同事自己看。查的还是同一批货，卖家也没变。这里要解决的是谁能看店里的库存，用不着为此再开一家店。</p>
+<p>亚马逊在 <a href="https://sell.amazon.com/tools/seller-central">Seller Central 功能介绍</a>里列出了用户权限（User permissions），用来管理谁能访问已有账户。不同销售计划提供的工具有差异，能否单独授权查看库存，要看你当前后台有哪些权限可选。</p>
+<p>如果现有权限就能满足查库存的需要，仓库也有能用的电脑和网络，这项交接就不用添设备。要是后台没法单独授予这项权限，换一条宽带也不会多出这个选项。</p>
+<h2 id="第二个品牌和第二个卖家账户">第二个品牌和第二个卖家账户</h2>
+<p>按亚马逊工作人员 Connor_Amazon 在<a href="https://sellercentral.amazon.com/seller-forums/discussions/t/2889c661-d71e-4c24-b502-5ef2341376ea">卖家论坛的解释</a>，同一卖家在每个销售区域原则上只保留一个卖家平台账户。要在同一区域保留多个账户，既要<strong>有合理的业务需要</strong>，也要<strong>所有账户都信誉良好</strong>。</p>
+<p>比如原来卖床单，现在给毛巾也注册了一个商标，仍由同一支团队统一采购、销售和结算。光看多出来的那张商标证，你能说明毛巾有了自己的品牌，却还没解释为什么这两门生意需要分账户经营。</p>
+<p>如果床品和毛巾各自有采购团队、销售渠道和账目，就更接近亚马逊工作人员举的例子了，也就是多个品牌分别独立经营。至于你的业务是否符合例外条件，仍由平台判断。</p>
+<p>还要留意第二个条件。即便两个品牌各自经营，其中一个账户信誉不佳，也可能影响其余账户。给两个品牌各配一条线路，并不能改变已有的账户状况。</p>
+<h2 id="收到关联通知先把合作记录对上">收到关联通知，先把合作记录对上</h2>
+<p>假如你对通知里提到的另一个账户毫无印象，店铺以前又请过代运营，可以从哪儿查起？亚马逊全球开店在 2025 年 7 月的中文案例里，建议核对第三方服务商用过哪些共用信息，以及双方何时开始、何时终止合作。</p>
+<p>举个例子，合同写着 6 月底到期，账上却有一笔 7 月付给代运营的款项。要弄清对方 7 月还在不在管店，可以按时间对照三份记录。</p>
+<table>
+<thead>
+<tr>
+<th>记录</th>
+<th>要核对的细节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>合同和终止协议</td>
+<td>约定的服务范围、合作何时结束</td>
+</tr>
+<tr>
+<td>结算单和付款记录</td>
+<td>7 月付的是 6 月尾款，还是新一期服务费</td>
+</tr>
+<tr>
+<td>授权记录</td>
+<td>对方能接触哪些信息，实际何时收回权限</td>
+</tr>
+</tbody>
+</table>
+<p>付款日期和服务结束日期可以不同。</p>
+<p>即使结算单写明是 6 月尾款，也不代表权限已在月底收回。要按实际记录说明双方的关系，具体材料以收到的通知为准。仅凭有过这段合作，无法断定这次通知的原因。</p>
+<h2 id="一店一个住宅-ip每月要多花多少钱">一店一个住宅 IP，每月要多花多少钱？</h2>
+<p>回到开头的报价，去掉第二条线路，哪项工作会受影响？</p>
+<p>比如公司自建的库存系统只允许从事先登记的固定 IP 访问，仓库就有理由保留一个固定的网络出口。两个品牌的货都在这个仓库，员工用同一套系统查库存，原有的一个出口就可能够用。这套系统只要求地址固定，普通办公宽带有固定 IP 也能满足要求。</p>
+<p>拿 NodeMach 的公开月付价算笔账。假设每个品牌各配一份 50M 高速代理和一个美国号码，不计长期折扣，光是两份代理就要每月 69.96 美元，电脑和电话还要另外算。</p>
+<table>
+<thead>
+<tr>
+<th>报价项目</th>
+<th style="text-align:right">每份月租</th>
+<th style="text-align:right">两份月租</th>
+<th>这笔钱买到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50M 高速代理</td>
+<td style="text-align:right">34.98 美元</td>
+<td style="text-align:right">69.96 美元</td>
+<td>网络出口，不含远程电脑</td>
+</tr>
+<tr>
+<td>美国号码 Lite</td>
+<td style="text-align:right">4.99 美元</td>
+<td style="text-align:right">9.98 美元</td>
+<td>号码套餐，靓号选号费另计</td>
+</tr>
+<tr>
+<td>远程电脑</td>
+<td style="text-align:right">另行报价</td>
+<td style="text-align:right">另行报价</td>
+<td>远程运行办公软件的环境</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两份代理和两个号码的月租合计 79.94 美元</strong>，不含远程电脑和一次性靓号选号费。只去掉第二份代理，每月就少付 34.98 美元。两个品牌有没有必要分别留一部业务电话，还得看谁负责接听。</p>
+<p><a href="https://sell.amazon.com/sell/registration-guide">亚马逊的卖家信息指南</a>分别列了企业所在地、地址和带国家代码的联系电话。仅凭这些字段，推不出做美国站就得配美国号码或美国住宅 IP。</p>
+<p>仓库确实缺固定出口时，还得看报价写的是静态节点还是「共享每日换」。后者的地址会轮换，没法一直沿用原先登记的地址。按 <a href="/posts/nodemach-overview/">NodeMach 产品介绍</a>里的使用范围，高速代理只保证在美国地区正常使用，跨国连接不通时还得自备中转。</p>
+<p>要是仓库缺的是一台能运行库存软件的电脑，代理月租再便宜也解决不了。你可以对照<a href="/posts/res-ip-vs-vps-vs-proxy/">住宅 IP、VPS 和代理的区别</a>看报价包含哪些服务。原有设备、网络和联系方式都够用的话，这次增加一个品牌，两份代理和两个新号码的钱都可以省下来。</p></div><section class="mt-10 border-t pt-6" style="border-color: var(--border-color);"><h2 id="faq" class="text-xl font-bold" style="color: var(--text-main);">常见疑问（FAQ）</h2><div class="mt-4 space-y-3"><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">两个卖家共用办公室网络，一定违规吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">仅凭共用网络无法判断是否违规。亚马逊工作人员对多账户政策的解释涉及销售区域、业务需要和账户信誉，不能据此给某个办公室的网络安排下结论。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">出差时换了网络，就得临时租一个美国住宅 IP 吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">单凭上述多账户规则，推不出出差就得租住宅 IP。异地办公还要看公司的访问规定和平台当时给出的提示，租用线路也不能保证一定能访问。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">美国站的联系电话一定要用美国号码吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">公开指南要求联系电话带国家代码，单凭这一点不能认定只接受美国号码。具体可用的号码范围以相应业务页面的要求为准。</p></div><div class="nm-card p-4 sm:p-5"><h3 class="m-0 text-base font-semibold" style="color: var(--text-main);">同事离职，原来的电脑交给接手人就行了吗？</h3><p class="mt-2 mb-0 text-sm leading-relaxed" style="color: var(--text-muted);">交还电脑和结束授权是两件事。还要核对离职同事原来能访问哪些内容、相关授权是否已收回，以及接手人实际需要哪些权限。</p></div></div></section><div class="my-6 rounded-xl border px-4 py-3 text-xs leading-relaxed" style="background-color: var(--bg-subtle); border-color: var(--border-color); color: var(--text-soft);"><strong style="color: var(--text-main);">阅读说明：</strong>本文涉及的商家推荐链接（<code class="nm-mono">/go/*</code>）可能包含联盟推广参数，通过这些链接购买不会增加你的费用，具体以官网实时价格与条款为准。详情见<a href="/disclosure/" class="underline" style="color: var(--accent);">联盟披露与免责声明</a>。</div><!-- 移动端专属文末决策卡与相关推荐（桌面端放在右侧栏） --><div class="mt-10 space-y-6 lg:hidden"><aside class="nm-card nm-card-highlight p-5"><div class="text-xs font-semibold" style="color: var(--accent);">选型参考入口</div><h2 class="mt-1 text-base font-bold" style="color: var(--text-main);">NodeMach 住宅网络服务</h2><p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">核算固定出口的费用时，先看办公地点和所需的服务。代理月租不含远程电脑。</p><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary mt-4 inline-flex w-full items-center justify-center px-4 py-2.5 text-sm no-underline">
+                  前往 NodeMach 官网 →
+                </a></aside><section class="nm-card p-5"><h2 class="text-sm font-bold" style="color: var(--text-main);">同栏目延伸阅读</h2><ul class="mt-3 m-0 list-none space-y-2.5 p-0 text-sm"><li><a href="/posts/facebook-ads-us-ip-setup/" class="no-underline hover:underline" style="color: var(--accent);">Facebook 广告账户受限，换美国住宅 IP 有用吗？</a></li><li><a href="/posts/google-search-us-access-guide/" class="no-underline hover:underline" style="color: var(--accent);">Google 搜索反复提示异常流量，要换美国住宅 IP 吗？</a></li><li><a href="/posts/ip-purity-and-geo-mismatch/" class="no-underline hover:underline" style="color: var(--accent);">美国住宅 IP 检测显示德州，服务器还在加州吗？</a></li></ul></section></div></article><!-- 桌面端右侧粘性侧边栏：轻量无框目录 + 单卡克制 CTA + 相关推荐 --><aside class="hidden lg:sticky lg:top-24 lg:flex lg:flex-col lg:gap-6" aria-label="文章导航与选型辅助"><div class="pl-1"><div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-soft);">本文目录</div><nav aria-label="文章目录" class="mt-3 max-h-[42vh] overflow-y-auto pr-1"><ul class="m-0 list-none space-y-1.5 border-l p-0 text-xs" style="border-color: var(--border-color);"><li><a href="#多一个人查库存要多开一家店吗" data-toc-link="多一个人查库存要多开一家店吗" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">多一个人查库存，要多开一家店吗？</a></li><li><a href="#第二个品牌和第二个卖家账户" data-toc-link="第二个品牌和第二个卖家账户" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">第二个品牌和第二个卖家账户</a></li><li><a href="#收到关联通知先把合作记录对上" data-toc-link="收到关联通知先把合作记录对上" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">收到关联通知，先把合作记录对上</a></li><li><a href="#一店一个住宅-ip每月要多花多少钱" data-toc-link="一店一个住宅-ip每月要多花多少钱" class="nm-toc-link -ml-px block border-l-2 border-transparent py-1 no-underline transition hover:text-slate-900 pl-3 font-medium" style="color: var(--text-muted);">一店一个住宅 IP，每月要多花多少钱？</a></li></ul></nav></div><div class="rounded-xl border p-4" style="background-color: var(--bg-surface); border-color: var(--border-strong);"><div class="text-[11px] font-semibold" style="color: var(--accent);">选型参考入口</div><h2 class="mt-1 text-sm font-bold leading-snug" style="color: var(--text-main);">NodeMach 住宅网络服务</h2><p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-muted);">核算固定出口的费用时，先看办公地点和所需的服务。代理月租不含远程电脑。</p><a href="/go/nodemach/" data-offer="nodemach" rel="sponsored nofollow noopener" target="_blank" class="nm-aff-link nm-btn-primary mt-3 inline-flex w-full items-center justify-center px-3.5 py-2 text-xs no-underline">
+            前往 NodeMach 官网 →
+          </a><p class="mt-2 mb-0 text-[11px] leading-normal" style="color: var(--text-soft);">提示：具体退款与付款限制请以本文核对条款为准。</p></div><div class="border-t pt-4 pl-1" style="border-color: var(--border-color);"><div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-soft);">相关文章</div><ul class="mt-2.5 m-0 list-none space-y-2 p-0 text-xs leading-relaxed"><li><a href="/posts/facebook-ads-us-ip-setup/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">Facebook 广告账户受限，换美国住宅 IP 有用吗？</a></li><li><a href="/posts/google-search-us-access-guide/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">Google 搜索反复提示异常流量，要换美国住宅 IP 吗？</a></li><li><a href="/posts/ip-purity-and-geo-mismatch/" class="font-medium no-underline hover:underline" style="color: var(--text-main);">美国住宅 IP 检测显示德州，服务器还在加州吗？</a></li></ul></div></aside></div></div><script>
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-toc-link]'));
+      if (!links.length || !('IntersectionObserver' in window)) return;
+      var map = {};
+      links.forEach(function (el) {
+        map[el.getAttribute('data-toc-link')] = el;
+      });
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (l) { l.classList.remove('is-active'); });
+              var target = map[entry.target.id];
+              if (target) target.classList.add('is-active');
+            }
+          });
+        },
+        { rootMargin: '-96px 0px -65% 0px', threshold: 0 }
+      );
+      Object.keys(map).forEach(function (id) {
+        var heading = document.getElementById(id);
+        if (heading) observer.observe(heading);
+      });
+    })();
+  </script></main><footer class="mt-16 border-t py-10" style="background-color: var(--bg-surface); border-color: var(--border-color);"><div class="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-3 sm:px-6"><div><div class="text-sm font-bold" style="color: var(--text-main);">NodeMach 指南（nodemachguide）</div><p class="mt-2 text-xs leading-relaxed" style="color: var(--text-soft);">专注 NodeMach（原 VIRCS）及互补美国 VPS 商家的垂直选型与配置决策，如实说明不退款条款、支付限制与节点库存现状。</p></div><div><div class="text-sm font-semibold" style="color: var(--text-main);">网站栏目</div><ul class="mt-2 list-none space-y-1.5 p-0 text-xs"><li><a href="/categories/nodemach-reviews/" class="no-underline hover:underline" style="color: var(--text-muted);">NodeMach 评测</a></li><li><a href="/categories/cn2-gia/" class="no-underline hover:underline" style="color: var(--text-muted);">CN2 GIA 线路</a></li><li><a href="/categories/residential-ip/" class="no-underline hover:underline" style="color: var(--text-muted);">美国家宽与 AI 场景</a></li><li><a href="/categories/tutorials/" class="no-underline hover:underline" style="color: var(--text-muted);">使用教程</a></li><li><a href="/categories/addons/" class="no-underline hover:underline" style="color: var(--text-muted);">美国号码与 Mac mini</a></li></ul></div><div><div class="text-sm font-semibold" style="color: var(--text-main);">说明与合规</div><ul class="mt-2 list-none space-y-1.5 p-0 text-xs"><li><a href="/about/" class="no-underline hover:underline" style="color: var(--text-muted);">关于与评测边界</a></li><li><a href="/disclosure/" class="no-underline hover:underline" style="color: var(--text-muted);">联盟推广披露与免责</a></li><li><a href="/privacy/" class="no-underline hover:underline" style="color: var(--text-muted);">隐私政策</a></li></ul></div></div><div class="mx-auto mt-8 max-w-6xl border-t px-4 pt-6 text-xs leading-relaxed sm:px-6" style="border-color: var(--border-color); color: var(--text-soft);">联盟推广说明：本站部分商家入口通过站内统一跳转链接（<code class="nm-mono">/go/*</code>）前往服务商官网并包含联盟归因参数。通过这些链接购买不会增加你的额外费用，具体套餐配置、实时价格与退款政策以官网为准。详情见 <a href="/disclosure/" class="underline" style="color: var(--accent);">联盟披露声明</a>。</div></footer><script>
+      (function () {
+        var btn = document.getElementById('mobile-menu-btn');
+        var panel = document.getElementById('mobile-menu-panel');
+        if (btn && panel) {
+          btn.addEventListener('click', function () {
+            var isOpen = !panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          });
+        }
+      })();
+    </script></body></html>
